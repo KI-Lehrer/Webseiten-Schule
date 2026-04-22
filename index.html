@@ -3,25 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Brüche und Rechnungen</title>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<title>Brüche – Ordnen & Rechnen · 5. Klasse</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
 <style>
   :root {
-    --yellow: #F5C842;
-    --yellow-light: #FFF3C0;
-    --orange: #F4802A;
-    --blue: #3B82F6;
-    --blue-light: #DBEAFE;
+    --orange: #FF6B35;
+    --yellow: #FFD166;
+    --teal: #06D6A0;
+    --blue: #118AB2;
+    --purple: #9B59B6;
     --green: #22C55E;
     --green-light: #DCFCE7;
     --red: #EF4444;
     --red-light: #FEE2E2;
-    --bg: #FFFBF0;
+    --blue-light: #DBEAFE;
+    --yellow-light: #FFF3C0;
+    --bg: #FFF8F0;
     --card: #FFFFFF;
-    --text: #1E293B;
+    --dark: #2D3142;
     --muted: #64748B;
     --border: #E2E8F0;
-    --radius: 16px;
+    --radius: 18px;
+    --shadow: 0 8px 32px rgba(45,49,66,0.10);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -29,40 +32,126 @@
   body {
     font-family: 'Nunito', sans-serif;
     background: var(--bg);
-    color: var(--text);
+    color: var(--dark);
     min-height: 100vh;
+    overflow-x: hidden;
   }
 
-  /* HEADER */
-  header {
-    background: linear-gradient(135deg, var(--yellow) 0%, var(--orange) 100%);
-    padding: 24px 32px;
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #FF6B35 0%, #FFD166 55%, #06D6A0 100%);
+    padding: 52px 24px 72px;
     text-align: center;
-    box-shadow: 0 4px 20px rgba(245,200,66,0.4);
     position: relative;
     overflow: hidden;
   }
-  header::before {
+  .hero::before {
     content: '';
-    position: absolute; inset: 0;
-    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.08'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.08'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+    pointer-events: none;
   }
-  header h1 {
+  .hero h1 {
     font-family: 'Fredoka One', cursive;
-    font-size: clamp(28px, 5vw, 48px);
-    color: white;
-    text-shadow: 2px 3px 0 rgba(0,0,0,0.15);
+    font-size: clamp(2.2rem, 6vw, 3.8rem);
+    color: #fff;
+    text-shadow: 0 4px 16px rgba(0,0,0,0.18);
+    line-height: 1.1;
+    margin-bottom: 10px;
     position: relative;
   }
-  header p {
-    color: rgba(255,255,255,0.9);
-    font-size: 16px;
+  .hero p {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.92);
+    max-width: 560px;
+    margin: 0 auto 24px;
     font-weight: 600;
-    margin-top: 6px;
     position: relative;
+  }
+  .hero-badges {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+  }
+  .hero-badge {
+    background: rgba(255,255,255,0.25);
+    backdrop-filter: blur(6px);
+    border: 2px solid rgba(255,255,255,0.5);
+    color: #fff;
+    border-radius: 40px;
+    padding: 5px 16px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
   }
 
-  /* TABS NAV */
+  /* ── TOP-LEVEL TABS (Ordnen / Rechnen) ── */
+  .module-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    margin: -28px auto 0;
+    position: relative;
+    z-index: 20;
+    padding: 0 16px;
+    max-width: 520px;
+  }
+  .module-tab {
+    flex: 1;
+    padding: 14px 20px;
+    border: none;
+    cursor: pointer;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.1rem;
+    transition: all .25s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: var(--shadow);
+  }
+  .module-tab:first-child { border-radius: 16px 0 0 16px; }
+  .module-tab:last-child  { border-radius: 0 16px 16px 0; }
+  .module-tab.inactive {
+    background: rgba(255,255,255,0.55);
+    color: var(--dark);
+    opacity: 0.75;
+  }
+  .module-tab.inactive:hover { opacity: 1; }
+  .module-tab.active-ord {
+    background: #fff;
+    color: var(--orange);
+    border-bottom: 3px solid var(--orange);
+  }
+  .module-tab.active-rec {
+    background: #fff;
+    color: #F4802A;
+    border-bottom: 3px solid #F4802A;
+  }
+
+  /* ── SUB-NAV (dots for Ordnen) ── */
+  .nav-dots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px auto 0;
+    position: relative;
+    z-index: 10;
+  }
+  .dot {
+    width: 13px; height: 13px;
+    border-radius: 50%;
+    background: #ddd;
+    border: none;
+    cursor: pointer;
+    transition: transform .2s, background .2s;
+  }
+  .dot.active { background: var(--orange); transform: scale(1.4); }
+
+  /* ── SUB-NAV (tabs for Rechnen) ── */
   .tabs-wrap {
     background: white;
     border-bottom: 3px solid var(--border);
@@ -70,7 +159,9 @@
     top: 0;
     z-index: 100;
     box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    display: none;
   }
+  .tabs-wrap.visible { display: block; }
   .tabs {
     display: flex;
     overflow-x: auto;
@@ -81,12 +172,12 @@
   }
   .tabs::-webkit-scrollbar { display: none; }
   .tab-btn {
-    padding: 14px 22px;
+    padding: 13px 20px;
     border: none;
     background: none;
     cursor: pointer;
     font-family: 'Nunito', sans-serif;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 700;
     color: var(--muted);
     border-bottom: 3px solid transparent;
@@ -95,822 +186,962 @@
     transition: all .2s;
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
   }
-  .tab-btn:hover { color: var(--orange); }
-  .tab-btn.active { color: var(--orange); border-bottom-color: var(--orange); }
-  .tab-icon { font-size: 18px; }
+  .tab-btn:hover { color: #F4802A; }
+  .tab-btn.active { color: #F4802A; border-bottom-color: #F4802A; }
+  .tab-icon { font-size: 16px; }
 
-  /* MAIN */
-  main {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 32px 16px 80px;
-  }
+  /* ── MAIN ── */
+  main { max-width: 920px; margin: 0 auto; padding: 32px 18px 80px; }
 
-  .section { display: none; }
-  .section.active { display: block; }
+  /* ── MODULE PANELS ── */
+  .module-panel { display: none; }
+  .module-panel.active { display: block; }
 
-  /* SECTION TITLE */
+  /* ── SECTION (Ordnen) ── */
+  .ord-section { display: none; animation: fadeIn .4s ease; }
+  .ord-section.active { display: block; }
+
+  /* ── SECTION (Rechnen) ── */
+  .rec-section { display: none; }
+  .rec-section.active { display: block; }
+
+  @keyframes fadeIn { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+
   .section-title {
     font-family: 'Fredoka One', cursive;
-    font-size: 28px;
+    font-size: 1.85rem;
     color: var(--orange);
-    margin-bottom: 8px;
+    margin-bottom: 6px;
+  }
+  .section-intro {
+    font-size: 1.02rem;
+    color: #555;
+    margin-bottom: 26px;
+    line-height: 1.6;
+    font-weight: 600;
   }
   .section-desc {
     color: var(--muted);
-    font-size: 15px;
-    margin-bottom: 28px;
+    font-size: 14px;
+    margin-bottom: 26px;
     font-weight: 600;
   }
 
-  /* CARDS */
+  /* ── CARD ── */
   .card {
     background: var(--card);
     border-radius: var(--radius);
-    padding: 24px;
+    padding: 26px;
+    box-shadow: var(--shadow);
     margin-bottom: 20px;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
-    border: 2px solid var(--border);
+    border: 2px solid transparent;
+    transition: border-color .2s;
   }
-  .card-title {
-    font-size: 16px;
-    font-weight: 800;
-    margin-bottom: 16px;
-    color: var(--text);
+  .card:hover { border-color: var(--yellow); }
+  .card h3, .card-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.2rem;
+    color: var(--blue);
+    margin-bottom: 10px;
     display: flex;
     align-items: center;
     gap: 8px;
   }
-  .badge {
+  .card p { font-size: 1rem; line-height: 1.65; color: #444; font-weight: 600; }
+
+  /* ── BADGE (Rechnen) ── */
+  .badge-num {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 30px; height: 30px;
+    width: 28px; height: 28px;
     border-radius: 50%;
     background: var(--yellow);
     font-family: 'Fredoka One', cursive;
-    font-size: 16px;
+    font-size: 15px;
     color: white;
     flex-shrink: 0;
   }
-  .badge.blue { background: var(--blue); }
-  .badge.green { background: var(--green); }
-  .badge.orange { background: var(--orange); }
+  .badge-num.blue { background: var(--blue); }
+  .badge-num.green { background: var(--green); }
+  .badge-num.orange { background: var(--orange); }
 
-  /* FRACTION DISPLAY */
+  /* ── FRACTION NOTATION ── */
   .frac {
     display: inline-flex;
     flex-direction: column;
     align-items: center;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.4rem;
+    line-height: 1;
     vertical-align: middle;
-    margin: 0 3px;
+    margin: 0 5px;
     font-weight: 700;
-    line-height: 1.1;
   }
   .frac span { display: block; text-align: center; }
   .frac .num { border-bottom: 2px solid currentColor; padding-bottom: 1px; }
   .frac .den { padding-top: 1px; }
+  .frac .line { width:100%; height:3px; background:var(--dark); margin:4px 0; border-radius:2px; }
   .frac.large { font-size: 22px; }
   .frac.small { font-size: 14px; }
 
-  /* EXERCISE GRID */
-  .exercise-grid {
+  /* ── PIE VISUAL (Ordnen) ── */
+  .frac-demo { display:flex; align-items:center; gap:24px; flex-wrap:wrap; margin:18px 0; }
+  .frac-circle-wrap { text-align:center; }
+  .frac-label { font-family:'Fredoka One',cursive; font-size:1.4rem; color:var(--dark); margin-top:8px; }
+  svg.pie { border-radius:50%; overflow:visible; }
+
+  /* ── METHOD CARDS ── */
+  .method-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 16px;
-    margin-top: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
   }
-  .exercise-item {
-    background: var(--bg);
-    border-radius: 12px;
-    padding: 16px;
-    border: 2px solid var(--border);
-    transition: border-color .2s;
-  }
-  .exercise-item:focus-within { border-color: var(--orange); }
-
-  .exercise-label {
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--muted);
-    margin-bottom: 10px;
-    text-transform: uppercase;
-    letter-spacing: .5px;
-  }
-  .exercise-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .exercise-row .eq { font-size: 20px; font-weight: 700; color: var(--muted); }
-
-  /* INPUT FRACTION */
-  .frac-input {
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-  }
-  .frac-input input {
-    width: 44px;
-    height: 32px;
-    border: 2px solid var(--border);
-    border-radius: 6px;
-    text-align: center;
-    font-family: 'Nunito', sans-serif;
-    font-size: 16px;
-    font-weight: 700;
-    outline: none;
-    background: white;
-    transition: border-color .2s;
-  }
-  .frac-input input:focus { border-color: var(--orange); }
-  .frac-input .frac-line {
-    width: 44px; height: 2px;
-    background: var(--text);
-    border-radius: 2px;
-  }
-  .frac-input.correct input { border-color: var(--green); background: var(--green-light); }
-  .frac-input.wrong input { border-color: var(--red); background: var(--red-light); }
-
-  /* SIMPLE INPUT */
-  .answer-input {
-    width: 70px;
-    height: 36px;
-    border: 2px solid var(--border);
-    border-radius: 8px;
-    text-align: center;
-    font-family: 'Nunito', sans-serif;
-    font-size: 16px;
-    font-weight: 700;
-    outline: none;
-    background: white;
-    transition: border-color .2s;
-  }
-  .answer-input:focus { border-color: var(--orange); }
-  .answer-input.correct { border-color: var(--green); background: var(--green-light); }
-  .answer-input.wrong { border-color: var(--red); background: var(--red-light); }
-
-  /* CHECK BTN */
-  .btn {
-    padding: 10px 22px;
-    border-radius: 10px;
-    border: none;
-    cursor: pointer;
-    font-family: 'Nunito', sans-serif;
-    font-weight: 700;
-    font-size: 14px;
-    transition: all .2s;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .btn-check {
-    background: var(--orange);
-    color: white;
-    box-shadow: 0 3px 0 rgba(180,80,0,0.3);
-  }
-  .btn-check:hover { background: #d96d1a; transform: translateY(-1px); }
-  .btn-check:active { transform: translateY(1px); box-shadow: none; }
-  .btn-reset {
-    background: var(--border);
-    color: var(--muted);
-  }
-  .btn-reset:hover { background: #cbd5e1; }
-  .btn-primary {
-    background: var(--yellow);
-    color: white;
-    box-shadow: 0 3px 0 rgba(180,130,0,0.3);
-    font-size: 16px;
-    padding: 12px 28px;
-  }
-  .btn-primary:hover { background: #d4a800; transform: translateY(-1px); }
-
-  .btn-row {
-    display: flex;
-    gap: 10px;
-    margin-top: 20px;
-    flex-wrap: wrap;
-    align-items: center;
-  }
-
-  /* FEEDBACK */
-  .feedback {
-    padding: 12px 16px;
-    border-radius: 10px;
-    font-weight: 700;
-    font-size: 14px;
-    margin-top: 16px;
-    display: none;
-  }
-  .feedback.show { display: flex; align-items: center; gap: 8px; }
-  .feedback.success { background: var(--green-light); color: #166534; border: 2px solid #86efac; }
-  .feedback.error { background: var(--red-light); color: #991b1b; border: 2px solid #fca5a5; }
-
-  /* SCORE */
-  .score-bar {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    background: var(--blue-light);
-    border-radius: 12px;
-    padding: 14px 20px;
-    margin-bottom: 24px;
-    border: 2px solid #bfdbfe;
-  }
-  .score-icon { font-size: 28px; }
-  .score-text { font-weight: 800; font-size: 16px; color: #1e40af; }
-  .score-count { font-size: 22px; font-weight: 800; color: var(--blue); }
-
-  /* VISUAL: PIE CHART */
-  .fraction-visual {
-    display: flex;
-    gap: 16px;
-    flex-wrap: wrap;
-    margin: 12px 0;
-  }
-  .pie-wrap {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-  }
-  .pie-label {
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--muted);
-  }
-
-  /* INFO BOX */
-  .info-box {
-    background: var(--yellow-light);
-    border: 2px solid var(--yellow);
-    border-radius: 12px;
-    padding: 16px 20px;
-    margin-bottom: 20px;
-    font-size: 14px;
-    font-weight: 600;
-    line-height: 1.6;
-  }
-  .info-box strong { color: var(--orange); }
-
-  /* SPEECH BUBBLE */
-  .speech-bubble {
-    background: var(--blue-light);
-    border: 2px solid #bfdbfe;
-    border-radius: 12px;
-    padding: 12px 16px;
-    font-size: 14px;
-    font-weight: 600;
-    position: relative;
-    margin-bottom: 8px;
-    display: inline-block;
-  }
-
-  /* HERO */
-  .hero-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 16px;
-    margin-bottom: 32px;
-  }
-  .hero-card {
-    background: white;
+  .method-card {
     border-radius: 16px;
-    padding: 20px;
+    padding: 20px 16px;
     text-align: center;
+    color: #fff;
     cursor: pointer;
-    border: 3px solid var(--border);
-    transition: all .25s;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-  }
-  .hero-card:hover {
-    border-color: var(--orange);
-    transform: translateY(-4px);
-    box-shadow: 0 8px 24px rgba(244,128,42,0.2);
-  }
-  .hero-card .hc-icon { font-size: 44px; margin-bottom: 10px; }
-  .hero-card .hc-title {
-    font-family: 'Fredoka One', cursive;
-    font-size: 18px;
-    color: var(--text);
-    margin-bottom: 4px;
-  }
-  .hero-card .hc-desc { font-size: 12px; color: var(--muted); font-weight: 600; }
-
-  /* QUIZ */
-  .quiz-question {
-    font-size: 20px;
-    font-weight: 800;
-    margin-bottom: 20px;
-    color: var(--text);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .quiz-options {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-    gap: 12px;
-    margin-bottom: 20px;
-  }
-  .quiz-option {
-    padding: 14px;
-    border: 3px solid var(--border);
-    border-radius: 12px;
-    cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+    border: none;
     font-family: 'Nunito', sans-serif;
-    font-weight: 700;
-    font-size: 18px;
-    background: white;
-    transition: all .2s;
-    text-align: center;
+  }
+  .method-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0,0,0,0.15); }
+  .method-card .icon { font-size: 1.9rem; margin-bottom: 7px; }
+  .method-card h4 { font-family:'Fredoka One',cursive; font-size:1.05rem; margin-bottom:5px; }
+  .method-card p { font-size:0.85rem; opacity:0.93; font-weight:600; }
+  .m1 { background: linear-gradient(135deg, #118AB2, #06D6A0); }
+  .m2 { background: linear-gradient(135deg, #FF6B35, #FFD166); }
+  .m3 { background: linear-gradient(135deg, #9B59B6, #E91E8C); }
+  .m4 { background: linear-gradient(135deg, #2D3142, #4A5568); }
+
+  .method-detail {
+    background: #fff;
+    border-radius: 16px;
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+    margin-top: 6px;
+    display: none;
+    border-left: 5px solid var(--orange);
+    animation: fadeIn .3s ease;
+  }
+  .method-detail.open { display: block; }
+  .method-detail h4 { font-family:'Fredoka One',cursive; font-size:1.1rem; color:var(--orange); margin-bottom:9px; }
+  .method-detail p, .method-detail li { font-size:1rem; line-height:1.65; color:#444; font-weight:600; }
+  .method-detail ol, .method-detail ul { padding-left:20px; margin-top:8px; }
+  .method-detail li { margin-bottom:5px; }
+
+  /* ── QUIZ (Ordnen) ── */
+  .quiz-box {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 28px 26px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+  .ord-quiz-question {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.25rem;
+    color: var(--dark);
+    margin-bottom: 18px;
+  }
+  .quiz-fracs {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 4px;
-  }
-  .quiz-option:hover { border-color: var(--orange); background: #fff7ed; }
-  .quiz-option.selected-correct { border-color: var(--green); background: var(--green-light); color: #166534; }
-  .quiz-option.selected-wrong { border-color: var(--red); background: var(--red-light); color: #991b1b; }
-  .quiz-option.show-correct { border-color: var(--green); background: var(--green-light); }
-  .quiz-option:disabled, .quiz-option.disabled { cursor: default; }
-
-  .quiz-progress {
-    display: flex;
-    gap: 6px;
-    margin-bottom: 20px;
+    gap: 12px;
+    font-size: 2rem;
+    margin-bottom: 22px;
     flex-wrap: wrap;
+  }
+  .frac-big {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: 'Fredoka One', cursive;
+    background: var(--bg);
+    border: 3px solid #eee;
+    border-radius: 12px;
+    padding: 10px 16px;
+    min-width: 68px;
+    transition: border-color .2s;
+  }
+  .frac-big .num { font-size: 1.7rem; color: var(--orange); line-height:1; }
+  .frac-big .den { font-size: 1.7rem; color: var(--blue); line-height:1; }
+  .frac-big .divline { width:100%; height:3px; background:var(--dark); margin:4px 0; border-radius:2px; }
+
+  .quiz-options {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .quiz-btn {
+    padding: 11px 26px;
+    border-radius: 40px;
+    border: 3px solid #ddd;
+    background: #fff;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.15rem;
+    cursor: pointer;
+    transition: all .2s;
+    color: var(--dark);
+  }
+  .quiz-btn:hover { border-color: var(--orange); color: var(--orange); transform: scale(1.06); }
+  .quiz-btn.correct { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .quiz-btn.wrong { background: #FF4444; border-color: #FF4444; color: #fff; }
+  .quiz-btn:disabled { cursor: default; }
+
+  .quiz-feedback-ord {
+    text-align: center;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.1rem;
+    min-height: 30px;
+  }
+  .feedback-correct { color: var(--teal); }
+  .feedback-wrong { color: #FF4444; }
+
+  .quiz-progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .progress-bar-wrap { flex:1; height:10px; background:#eee; border-radius:10px; overflow:hidden; }
+  .progress-bar { height:100%; background:linear-gradient(90deg,var(--orange),var(--yellow)); border-radius:10px; transition:width .4s; }
+  .progress-label { font-weight:800; font-size:0.88rem; color:#999; min-width:38px; text-align:right; }
+
+  .score-box-ord { text-align:center; padding:30px 20px; }
+  .score-emoji { font-size:3.8rem; }
+  .score-num { font-family:'Fredoka One',cursive; font-size:2.8rem; color:var(--orange); }
+  .score-text-big { font-size:1.05rem; color:#666; font-weight:700; margin-top:8px; }
+
+  /* ── SORT CHALLENGE ── */
+  .sort-area {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 26px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+  .sort-fracs { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin:16px 0; }
+  .sort-frac {
+    background: var(--bg);
+    border: 3px dashed #ddd;
+    border-radius: 14px;
+    padding: 11px 16px;
+    cursor: grab;
+    user-select: none;
+    text-align: center;
+    transition: transform .15s, border-color .15s, box-shadow .15s;
+    font-family: 'Fredoka One', cursive;
+  }
+  .sort-frac:hover { border-color:var(--orange); box-shadow:0 4px 12px rgba(255,107,53,0.2); transform:scale(1.05); }
+  .sort-frac .snum { font-size:1.5rem; color:var(--orange); }
+  .sort-frac .sden { font-size:1.5rem; color:var(--blue); }
+  .sort-frac .sdivline { width:100%; height:3px; background:var(--dark); margin:3px 0; border-radius:2px; }
+
+  .sort-drop-zone {
+    display:flex; gap:12px; flex-wrap:wrap; justify-content:center;
+    min-height:90px; border:3px dashed #ccc; border-radius:14px;
+    padding:12px; margin:10px 0;
+    transition:border-color .2s, background .2s;
+    align-items:center; background:#fafafa;
+  }
+  .sort-drop-zone.drag-over { border-color:var(--teal); background:rgba(6,214,160,0.06); }
+  .sort-drop-zone .placeholder { color:#bbb; font-weight:700; font-size:0.9rem; }
+  .sort-label { font-family:'Fredoka One',cursive; color:#aaa; font-size:0.9rem; margin:5px 0 2px; }
+  .sort-arrows { text-align:center; font-size:1.4rem; color:#ccc; margin:3px 0; }
+
+  /* ── SUMMARY (Ordnen) ── */
+  .summary-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(180px,1fr));
+    gap:12px;
+    margin:18px 0;
+  }
+  .summary-card {
+    background:linear-gradient(135deg,var(--orange),var(--yellow));
+    border-radius:16px;
+    padding:18px 14px;
+    text-align:center;
+    color:#fff;
+  }
+  .summary-card .icon { font-size:1.9rem; }
+  .summary-card h4 { font-family:'Fredoka One',cursive; font-size:1rem; margin:7px 0 3px; }
+  .summary-card p { font-size:0.83rem; opacity:0.93; font-weight:600; }
+  .summary-card:nth-child(2) { background:linear-gradient(135deg,var(--blue),var(--teal)); }
+  .summary-card:nth-child(3) { background:linear-gradient(135deg,var(--purple),#E91E8C); }
+  .summary-card:nth-child(4) { background:linear-gradient(135deg,#2D3142,var(--blue)); }
+  .summary-card:nth-child(5) { background:linear-gradient(135deg,#06D6A0,var(--blue)); }
+
+  /* ── RECHNEN: EXERCISE GRID ── */
+  .exercise-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(250px,1fr));
+    gap:14px;
+    margin-top:10px;
+  }
+  .exercise-item {
+    background:var(--bg);
+    border-radius:12px;
+    padding:14px;
+    border:2px solid var(--border);
+    transition:border-color .2s;
+  }
+  .exercise-item:focus-within { border-color:var(--orange); }
+  .exercise-label {
+    font-size:12px; font-weight:700; color:var(--muted);
+    margin-bottom:8px; text-transform:uppercase; letter-spacing:.5px;
+  }
+  .exercise-row {
+    display:flex; align-items:center; gap:7px; flex-wrap:wrap;
+  }
+  .exercise-row .eq { font-size:18px; font-weight:700; color:var(--muted); }
+
+  /* ── FRACTION INPUT ── */
+  .frac-input { display:inline-flex; flex-direction:column; align-items:center; gap:2px; }
+  .frac-input input {
+    width:42px; height:30px;
+    border:2px solid var(--border);
+    border-radius:6px;
+    text-align:center;
+    font-family:'Nunito',sans-serif;
+    font-size:15px; font-weight:700;
+    outline:none; background:white;
+    transition:border-color .2s;
+  }
+  .frac-input input:focus { border-color:var(--orange); }
+  .frac-input .frac-line { width:42px; height:2px; background:var(--dark); border-radius:2px; }
+  .frac-input.correct input { border-color:var(--green); background:var(--green-light); }
+  .frac-input.wrong input { border-color:var(--red); background:var(--red-light); }
+
+  .answer-input {
+    width:66px; height:34px;
+    border:2px solid var(--border);
+    border-radius:8px;
+    text-align:center;
+    font-family:'Nunito',sans-serif;
+    font-size:15px; font-weight:700;
+    outline:none; background:white;
+    transition:border-color .2s;
+  }
+  .answer-input:focus { border-color:var(--orange); }
+  .answer-input.correct { border-color:var(--green); background:var(--green-light); }
+  .answer-input.wrong { border-color:var(--red); background:var(--red-light); }
+
+  /* ── FEEDBACK (Rechnen) ── */
+  .feedback {
+    padding:11px 14px;
+    border-radius:10px;
+    font-weight:700;
+    font-size:13px;
+    margin-top:14px;
+    display:none;
+  }
+  .feedback.show { display:flex; align-items:center; gap:8px; }
+  .feedback.success { background:var(--green-light); color:#166534; border:2px solid #86efac; }
+  .feedback.error   { background:var(--red-light);   color:#991b1b; border:2px solid #fca5a5; }
+
+  /* ── INFO BOX ── */
+  .info-box {
+    background:var(--yellow-light);
+    border:2px solid var(--yellow);
+    border-radius:12px;
+    padding:14px 18px;
+    margin-bottom:18px;
+    font-size:14px;
+    font-weight:600;
+    line-height:1.6;
+  }
+  .info-box strong { color:var(--orange); }
+
+  /* ── SCORE BAR (Quiz Rechnen) ── */
+  .score-bar {
+    display:flex; align-items:center; gap:10px;
+    background:var(--blue-light);
+    border-radius:12px; padding:12px 18px;
+    margin-bottom:22px;
+    border:2px solid #bfdbfe;
+  }
+  .score-icon { font-size:26px; }
+  .score-text { font-weight:800; font-size:15px; color:#1e40af; }
+  .score-count { font-size:20px; font-weight:800; color:var(--blue); }
+
+  /* ── QUIZ RECHNEN ── */
+  .rec-quiz-question {
+    font-size:19px; font-weight:800; margin-bottom:18px;
+    color:var(--dark); display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+  }
+  .quiz-options-rec {
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(130px,1fr));
+    gap:10px; margin-bottom:18px;
+  }
+  .quiz-option {
+    padding:13px; border:3px solid var(--border);
+    border-radius:12px; cursor:pointer;
+    font-family:'Nunito',sans-serif; font-weight:700;
+    font-size:17px; background:white;
+    transition:all .2s; text-align:center;
+    display:flex; align-items:center; justify-content:center; gap:4px;
+  }
+  .quiz-option:hover { border-color:var(--orange); background:#fff7ed; }
+  .quiz-option.selected-correct { border-color:var(--green); background:var(--green-light); color:#166534; }
+  .quiz-option.selected-wrong   { border-color:var(--red);   background:var(--red-light);   color:#991b1b; }
+  .quiz-option.show-correct     { border-color:var(--green); background:var(--green-light); }
+  .quiz-option:disabled, .quiz-option.disabled { cursor:default; }
+
+  .quiz-dots {
+    display:flex; gap:6px; margin-bottom:18px; flex-wrap:wrap;
   }
   .quiz-dot {
-    width: 12px; height: 12px;
-    border-radius: 50%;
-    background: var(--border);
-    transition: background .3s;
+    width:11px; height:11px; border-radius:50%;
+    background:var(--border); transition:background .3s;
   }
-  .quiz-dot.done-correct { background: var(--green); }
-  .quiz-dot.done-wrong { background: var(--red); }
-  .quiz-dot.current { background: var(--orange); }
+  .quiz-dot.done-correct { background:var(--green); }
+  .quiz-dot.done-wrong   { background:var(--red); }
+  .quiz-dot.current      { background:var(--orange); }
 
-  /* CANVAS */
-  canvas { border-radius: 12px; display: block; }
+  .result-screen { text-align:center; padding:36px 20px; display:none; }
+  .result-screen.show { display:block; }
+  .result-emoji  { font-size:68px; margin-bottom:14px; }
+  .result-title  { font-family:'Fredoka One',cursive; font-size:34px; color:var(--orange); margin-bottom:7px; }
+  .result-score  { font-size:18px; font-weight:700; color:var(--muted); margin-bottom:22px; }
 
-  /* RESULT SCREEN */
-  .result-screen {
-    text-align: center;
-    padding: 40px 20px;
-    display: none;
+  /* ── HERO GRID (Home Rechnen) ── */
+  .hero-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(190px,1fr));
+    gap:14px; margin-bottom:28px;
   }
-  .result-screen.show { display: block; }
-  .result-emoji { font-size: 72px; margin-bottom: 16px; }
-  .result-title {
-    font-family: 'Fredoka One', cursive;
-    font-size: 36px;
-    color: var(--orange);
-    margin-bottom: 8px;
+  .hero-card {
+    background:white; border-radius:16px; padding:18px;
+    text-align:center; cursor:pointer;
+    border:3px solid var(--border);
+    transition:all .25s;
+    box-shadow:0 2px 8px rgba(0,0,0,0.05);
   }
-  .result-score {
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--muted);
-    margin-bottom: 24px;
-  }
+  .hero-card:hover { border-color:var(--orange); transform:translateY(-4px); box-shadow:0 8px 24px rgba(244,128,42,0.2); }
+  .hero-card .hc-icon  { font-size:42px; margin-bottom:8px; }
+  .hero-card .hc-title { font-family:'Fredoka One',cursive; font-size:17px; color:var(--dark); margin-bottom:3px; }
+  .hero-card .hc-desc  { font-size:11px; color:var(--muted); font-weight:600; }
 
-  /* MIXED NUMBERS */
-  .mixed-num {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 2px;
-    font-weight: 700;
-    font-size: 20px;
-    vertical-align: middle;
-  }
+  /* ── VISUAL ELEMENTS ── */
+  canvas { border-radius:12px; display:block; }
+  .pie-wrap { display:flex; flex-direction:column; align-items:center; gap:5px; }
+  .pie-label { font-size:12px; font-weight:700; color:var(--muted); }
+  .frac-bar-wrap { display:flex; align-items:center; gap:4px; margin:10px 0; flex-wrap:wrap; }
+  .frac-bar { height:30px; border-radius:6px; display:inline-block; transition:width .4s ease; }
+  .mixed-num { display:inline-flex; align-items:baseline; gap:2px; font-weight:700; font-size:19px; vertical-align:middle; }
 
-  /* VISUAL BARS */
-  .frac-bar-wrap {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    margin: 10px 0;
-    flex-wrap: wrap;
+  /* ── BUTTONS ── */
+  .btn-row { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:20px; }
+  .btn {
+    padding:11px 26px;
+    border-radius:40px;
+    border:none;
+    font-family:'Fredoka One',cursive;
+    font-size:1.05rem;
+    cursor:pointer;
+    transition:all .2s;
+    display:inline-flex; align-items:center; gap:7px;
   }
-  .frac-bar {
-    height: 32px;
-    border-radius: 6px;
-    display: inline-block;
-    transition: width .4s ease;
-  }
+  .btn-primary   { background:var(--orange); color:#fff; }
+  .btn-primary:hover { background:#e05928; transform:translateY(-2px); box-shadow:0 6px 18px rgba(255,107,53,0.35); }
+  .btn-secondary { background:#fff; color:var(--dark); border:3px solid #eee; }
+  .btn-secondary:hover { border-color:var(--orange); color:var(--orange); }
+  .btn-success   { background:var(--teal); color:#fff; }
+  .btn-success:hover { background:#05b888; transform:translateY(-2px); }
 
-  /* OPERATIONS VISUAL */
-  .op-visual {
-    background: #f8fafc;
-    border-radius: 12px;
-    padding: 16px;
-    margin: 12px 0;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-  .op-visual canvas { border: 2px solid var(--border); }
+  .btn-check  { background:var(--orange); color:white; box-shadow:0 3px 0 rgba(180,80,0,0.3); padding:9px 20px; border-radius:10px; font-family:'Nunito',sans-serif; font-weight:700; font-size:13px; cursor:pointer; transition:all .2s; display:inline-flex; align-items:center; gap:5px; border:none; }
+  .btn-check:hover { background:#d96d1a; transform:translateY(-1px); }
+  .btn-reset  { background:var(--border); color:var(--muted); padding:9px 20px; border-radius:10px; font-family:'Nunito',sans-serif; font-weight:700; font-size:13px; cursor:pointer; transition:all .2s; border:none; }
+  .btn-reset:hover { background:#cbd5e1; }
+  .btn-primary-r { background:var(--yellow); color:white; box-shadow:0 3px 0 rgba(180,130,0,0.3); font-size:15px; padding:11px 26px; border-radius:10px; font-family:'Nunito',sans-serif; font-weight:700; cursor:pointer; transition:all .2s; border:none; display:inline-flex; align-items:center; gap:5px; }
+  .btn-primary-r:hover { background:#d4a800; transform:translateY(-1px); }
 
-  /* PRINT BUTTON */
-  #print-btn {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    background: var(--text);
-    color: white;
-    border: none;
-    border-radius: 50px;
-    padding: 10px 18px;
-    font-family: 'Nunito', sans-serif;
-    font-weight: 700;
-    font-size: 13px;
-    cursor: pointer;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    z-index: 999;
+  /* ── PDF BAR ── */
+  .pdf-bar {
+    text-align:center;
+    padding:26px 20px 14px;
+    border-top:2px dashed #eee;
+    margin-top:44px;
   }
-  #print-btn:hover { background: #334155; }
+  .pdf-bar small { display:block; color:#aaa; font-size:0.8rem; margin-top:7px; font-weight:600; }
 
   @media print {
-    #print-btn, .tabs-wrap, .btn-row { display: none !important; }
-    .section { display: block !important; }
-    header { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-    @page { size: A4; margin: 15mm; }
+    .hero, .module-tabs, .nav-dots, .tabs-wrap, .btn-row, .pdf-bar { display:none !important; }
+    .module-panel, .ord-section, .rec-section { display:block !important; }
+    @page { size:A4; margin:15mm; }
   }
-
-  @media (max-width: 600px) {
-    .exercise-grid { grid-template-columns: 1fr; }
-    .quiz-options { grid-template-columns: 1fr 1fr; }
-    header { padding: 16px; }
-    main { padding: 20px 12px 80px; }
+  @media (max-width:600px) {
+    .exercise-grid { grid-template-columns:1fr; }
+    .quiz-options-rec { grid-template-columns:1fr 1fr; }
+    main { padding:20px 12px 80px; }
   }
-
-  /* STARS ANIMATION */
-  @keyframes pop {
-    0% { transform: scale(0) rotate(-10deg); opacity: 0; }
-    70% { transform: scale(1.2) rotate(5deg); }
-    100% { transform: scale(1) rotate(0deg); opacity: 1; }
-  }
-  .pop { animation: pop .4s ease forwards; }
-  @keyframes shake {
-    0%,100% { transform: translateX(0); }
-    25% { transform: translateX(-6px); }
-    75% { transform: translateX(6px); }
-  }
-  .shake { animation: shake .3s ease; }
 </style>
 </head>
 <body>
 
-<header>
-  <h1>🍕 Brüche und Rechnungen</h1>
-  <p>Lerne Brüche verstehen, darstellen und rechnen</p>
-</header>
+<!-- HERO -->
+<div class="hero">
+  <div style="font-size:3.2rem;margin-bottom:7px;">🍕</div>
+  <h1>Brüche – Ordnen &amp; Rechnen</h1>
+  <p>Lerne Brüche vergleichen, ordnen und mit ihnen rechnen!</p>
+  <div class="hero-badges">
+    <span class="hero-badge">5. Klasse</span>
+    <span class="hero-badge">Mathematik</span>
+    <span class="hero-badge">LP21 MA.1.A.2.g</span>
+    <span class="hero-badge">Schule Rothrist</span>
+  </div>
+</div>
 
-<div class="tabs-wrap">
+<!-- MODULE TABS -->
+<div class="module-tabs">
+  <button class="module-tab active-ord" id="mod-tab-ord" onclick="switchModule('ord')">
+    📊 Brüche ordnen
+  </button>
+  <button class="module-tab inactive" id="mod-tab-rec" onclick="switchModule('rec')">
+    🧮 Brüche rechnen
+  </button>
+</div>
+
+<!-- SUB-NAV DOTS (Ordnen) -->
+<div class="nav-dots" id="navDots">
+  <button class="dot active" onclick="goTo(0)" title="Einführung"></button>
+  <button class="dot" onclick="goTo(1)" title="Methoden"></button>
+  <button class="dot" onclick="goTo(2)" title="Quiz"></button>
+  <button class="dot" onclick="goTo(3)" title="Sortier-Challenge"></button>
+  <button class="dot" onclick="goTo(4)" title="Zusammenfassung"></button>
+</div>
+
+<!-- SUB-NAV TABS (Rechnen) -->
+<div class="tabs-wrap" id="rechnenTabs">
   <div class="tabs">
-    <button class="tab-btn active" onclick="showTab('home')" id="tab-home">
-      <span class="tab-icon">🏠</span> Start
-    </button>
-    <button class="tab-btn" onclick="showTab('verstehen')" id="tab-verstehen">
-      <span class="tab-icon">💡</span> Brüche verstehen
-    </button>
-    <button class="tab-btn" onclick="showTab('addition')" id="tab-addition">
-      <span class="tab-icon">➕</span> Addition
-    </button>
-    <button class="tab-btn" onclick="showTab('subtraktion')" id="tab-subtraktion">
-      <span class="tab-icon">➖</span> Subtraktion
-    </button>
-    <button class="tab-btn" onclick="showTab('multiplikation')" id="tab-multiplikation">
-      <span class="tab-icon">✖️</span> Multiplikation
-    </button>
-    <button class="tab-btn" onclick="showTab('division')" id="tab-division">
-      <span class="tab-icon">➗</span> Division
-    </button>
-    <button class="tab-btn" onclick="showTab('quiz')" id="tab-quiz">
-      <span class="tab-icon">🎯</span> Quiz
-    </button>
+    <button class="tab-btn active" onclick="showTab('home')" id="tab-home"><span class="tab-icon">🏠</span> Start</button>
+    <button class="tab-btn" onclick="showTab('verstehen')" id="tab-verstehen"><span class="tab-icon">💡</span> Brüche verstehen</button>
+    <button class="tab-btn" onclick="showTab('addition')" id="tab-addition"><span class="tab-icon">➕</span> Addition</button>
+    <button class="tab-btn" onclick="showTab('subtraktion')" id="tab-subtraktion"><span class="tab-icon">➖</span> Subtraktion</button>
+    <button class="tab-btn" onclick="showTab('multiplikation')" id="tab-multiplikation"><span class="tab-icon">✖️</span> Multiplikation</button>
+    <button class="tab-btn" onclick="showTab('division')" id="tab-division"><span class="tab-icon">➗</span> Division</button>
+    <button class="tab-btn" onclick="showTab('quiz')" id="tab-quiz"><span class="tab-icon">🎯</span> Quiz</button>
   </div>
 </div>
 
 <main>
 
-<!-- ======================== HOME ======================== -->
-<div class="section active" id="section-home">
-  <div class="section-title">Willkommen! 👋</div>
-  <div class="section-desc">Wähle ein Thema und übe Bruchrechnung Schritt für Schritt.</div>
+<!-- ════════════════════════════════════════════
+  MODULE: ORDNEN
+════════════════════════════════════════════ -->
+<div class="module-panel active" id="module-ord">
 
-  <div class="hero-grid">
-    <div class="hero-card" onclick="showTab('verstehen')">
-      <div class="hc-icon">🔵</div>
-      <div class="hc-title">Brüche verstehen</div>
-      <div class="hc-desc">Bruch ↔ gemischte Zahl</div>
+<!-- SECTION 0: Einführung -->
+<div class="ord-section active" id="sec0">
+  <div class="section-title">Was sind Brüche? 🍰</div>
+  <p class="section-intro">Ein Bruch zeigt, wie viele Teile von einem Ganzen wir haben. Klicke auf die Kuchen, um zu sehen, was der Bruch bedeutet!</p>
+
+  <div class="card">
+    <h3>Aufbau eines Bruchs</h3>
+    <p>Ein Bruch besteht aus zwei Zahlen, getrennt durch einen Bruchstrich:</p>
+    <div style="text-align:center;margin:22px 0 14px;font-size:1.05rem;font-weight:700;">
+      <div style="display:inline-block;text-align:center;background:#FFF8F0;border-radius:12px;padding:14px 28px;border:2px solid #FFD166;">
+        <div style="color:var(--orange);font-family:'Fredoka One',cursive;font-size:2rem;">3 ← Zähler (wie viele Teile)</div>
+        <div style="height:4px;background:var(--dark);border-radius:2px;margin:8px 0;"></div>
+        <div style="color:var(--blue);font-family:'Fredoka One',cursive;font-size:2rem;">4 ← Nenner (in wie viele Teile geteilt)</div>
+      </div>
     </div>
-    <div class="hero-card" onclick="showTab('addition')">
-      <div class="hc-icon">➕</div>
-      <div class="hc-title">Addition</div>
-      <div class="hc-desc">Brüche zusammenzählen</div>
+    <p style="text-align:center;color:#888;">Der Bruch <b>¾</b> bedeutet: 3 von 4 gleich grossen Teilen.</p>
+  </div>
+
+  <div class="card">
+    <h3>🎮 Klick-Demo: Brüche visualisieren</h3>
+    <p style="margin-bottom:14px;">Klicke auf einen Bruch, um ihn als Kuchendiagramm zu sehen:</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;">
+      <button class="btn btn-secondary" onclick="showPie(1,2)">½</button>
+      <button class="btn btn-secondary" onclick="showPie(3,4)">¾</button>
+      <button class="btn btn-secondary" onclick="showPie(2,3)">⅔</button>
+      <button class="btn btn-secondary" onclick="showPie(3,5)">3/5</button>
+      <button class="btn btn-secondary" onclick="showPie(1,4)">¼</button>
+      <button class="btn btn-secondary" onclick="showPie(5,6)">5/6</button>
     </div>
-    <div class="hero-card" onclick="showTab('subtraktion')">
-      <div class="hc-icon">➖</div>
-      <div class="hc-title">Subtraktion</div>
-      <div class="hc-desc">Brüche abziehen</div>
-    </div>
-    <div class="hero-card" onclick="showTab('multiplikation')">
-      <div class="hc-icon">✖️</div>
-      <div class="hc-title">Multiplikation</div>
-      <div class="hc-desc">Zahl mal Bruch</div>
-    </div>
-    <div class="hero-card" onclick="showTab('division')">
-      <div class="hc-icon">➗</div>
-      <div class="hc-title">Division</div>
-      <div class="hc-desc">Brüche teilen</div>
-    </div>
-    <div class="hero-card" onclick="showTab('quiz')">
-      <div class="hc-icon">🏆</div>
-      <div class="hc-title">Quiz</div>
-      <div class="hc-desc">Teste dein Wissen!</div>
+    <div id="pie-display" style="text-align:center;min-height:180px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:24px;">
+      <div style="color:#bbb;font-weight:700;">👆 Klicke einen Bruch an!</div>
     </div>
   </div>
 
   <div class="card">
-    <div class="card-title"><span class="badge">💡</span> Was ist ein Bruch?</div>
+    <h3>🤔 Warum ist das Ordnen wichtig?</h3>
+    <p>Brüche begegnen uns überall im Alltag – beim Kochen, Backen oder beim Teilen von Pizza.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:14px;">
+      <div style="background:var(--bg);border-radius:12px;padding:12px;flex:1;min-width:130px;text-align:center;"><div style="font-size:1.9rem;">🍕</div><div style="font-weight:700;margin-top:5px;">Pizza teilen</div></div>
+      <div style="background:var(--bg);border-radius:12px;padding:12px;flex:1;min-width:130px;text-align:center;"><div style="font-size:1.9rem;">📏</div><div style="font-weight:700;margin-top:5px;">Messen</div></div>
+      <div style="background:var(--bg);border-radius:12px;padding:12px;flex:1;min-width:130px;text-align:center;"><div style="font-size:1.9rem;">🧁</div><div style="font-weight:700;margin-top:5px;">Backen</div></div>
+    </div>
+  </div>
+  <div class="btn-row"><button class="btn btn-primary" onclick="goTo(1)">Weiter zu den Methoden →</button></div>
+</div>
+
+<!-- SECTION 1: Methoden -->
+<div class="ord-section" id="sec1">
+  <div class="section-title">Wie ordne ich Brüche? 🔍</div>
+  <p class="section-intro">Es gibt verschiedene Methoden, um Brüche zu vergleichen. Klicke auf eine Methode!</p>
+
+  <div class="method-grid">
+    <button class="method-card m1" onclick="showMethod('m1')"><div class="icon">🔢</div><h4>Gleicher Nenner</h4><p>Die Nenner sind gleich – vergleiche die Zähler</p></button>
+    <button class="method-card m2" onclick="showMethod('m2')"><div class="icon">🔤</div><h4>Gleicher Zähler</h4><p>Die Zähler sind gleich – der kleinere Nenner gewinnt</p></button>
+    <button class="method-card m3" onclick="showMethod('m3')"><div class="icon">✖️</div><h4>Gemeinsamer Nenner</h4><p>Brüche so erweitern, dass die Nenner gleich sind</p></button>
+    <button class="method-card m4" onclick="showMethod('m4')"><div class="icon">💡</div><h4>Dezimalzahlen</h4><p>Bruch dividieren und Kommazahlen vergleichen</p></button>
+  </div>
+
+  <div class="method-detail" id="detail-m1">
+    <h4>🔢 Methode 1: Gleicher Nenner</h4>
+    <p>Wenn beide Brüche den <b>gleichen Nenner</b> haben, schaust du einfach die Zähler an.</p>
+    <p style="margin-top:10px;"><b>Regel:</b> Grösserer Zähler = grösserer Bruch</p>
+    <div style="text-align:center;margin:18px 0;font-size:1.1rem;">
+      <span class="frac"><span>3</span><span class="line"></span><span>8</span></span>
+      <span style="font-size:1.5rem;font-family:'Fredoka One',cursive;color:#aaa;margin:0 10px;">vs</span>
+      <span class="frac"><span>5</span><span class="line"></span><span>8</span></span>
+      <div style="margin-top:14px;font-family:'Fredoka One',cursive;font-size:1.1rem;">3 &lt; 5, also ist <span class="frac" style="font-size:1rem;"><span>3</span><span class="line"></span><span>8</span></span> &lt; <span class="frac" style="font-size:1rem;"><span>5</span><span class="line"></span><span>8</span></span></div>
+    </div>
+    <div style="background:#f0fff8;border-radius:10px;padding:13px;margin-top:9px;"><b>✏️ Übung:</b> Vergleiche <span class="frac" style="font-size:1rem;"><span>7</span><span class="line"></span><span>12</span></span> und <span class="frac" style="font-size:1rem;"><span>4</span><span class="line"></span><span>12</span></span></div>
+  </div>
+
+  <div class="method-detail" id="detail-m2">
+    <h4>🔤 Methode 2: Gleicher Zähler</h4>
+    <p>Wenn beide Brüche den <b>gleichen Zähler</b> haben, gilt eine überraschende Regel:</p>
+    <p style="margin-top:10px;"><b>Regel:</b> Grösserer Nenner = <em>kleinerer</em> Bruch (der Kuchen wird in mehr Stücke geteilt!)</p>
+    <div style="text-align:center;margin:18px 0;">
+      <span class="frac"><span>3</span><span class="line"></span><span>5</span></span>
+      <span style="font-size:1.5rem;font-family:'Fredoka One',cursive;color:#aaa;margin:0 10px;">vs</span>
+      <span class="frac"><span>3</span><span class="line"></span><span>7</span></span>
+      <div style="margin-top:14px;font-family:'Fredoka One',cursive;font-size:1.1rem;">7 &gt; 5, also ist <span class="frac" style="font-size:1rem;"><span>3</span><span class="line"></span><span>7</span></span> &lt; <span class="frac" style="font-size:1rem;"><span>3</span><span class="line"></span><span>5</span></span></div>
+    </div>
+    <div style="background:#fff8e1;border-radius:10px;padding:13px;margin-top:9px;"><b>🍕 Tipp:</b> Stell dir vor, du bekommst 3 Stücke einer Pizza. Wäre es besser, wenn die Pizza in 5 oder in 7 Stücke geteilt wurde?</div>
+  </div>
+
+  <div class="method-detail" id="detail-m3">
+    <h4>✖️ Methode 3: Gemeinsamer Nenner (Erweitern)</h4>
+    <p>Wenn Zähler <em>und</em> Nenner verschieden sind, erweiterst du beide Brüche auf denselben Nenner.</p>
+    <ol style="margin-top:10px;"><li>Bestimme den kleinsten gemeinsamen Nenner (kgN)</li><li>Erweitere beide Brüche entsprechend</li><li>Vergleiche die Zähler</li></ol>
+    <div style="background:#f8f0ff;border-radius:10px;padding:14px;margin-top:13px;font-size:0.95rem;">
+      <b>Beispiel:</b> <span class="frac" style="font-size:1rem;"><span>2</span><span class="line"></span><span>3</span></span> vs <span class="frac" style="font-size:1rem;"><span>3</span><span class="line"></span><span>5</span></span><br><br>
+      kgN von 3 und 5 = <b>15</b><br><br>
+      <span class="frac" style="font-size:1rem;"><span>2</span><span class="line"></span><span>3</span></span> = <span class="frac" style="font-size:1rem;"><span>10</span><span class="line"></span><span>15</span></span> &nbsp;|&nbsp; <span class="frac" style="font-size:1rem;"><span>3</span><span class="line"></span><span>5</span></span> = <span class="frac" style="font-size:1rem;"><span>9</span><span class="line"></span><span>15</span></span><br><br>
+      10 &gt; 9, also: <span class="frac" style="font-size:1rem;"><span>2</span><span class="line"></span><span>3</span></span> &gt; <span class="frac" style="font-size:1rem;"><span>3</span><span class="line"></span><span>5</span></span>
+    </div>
+  </div>
+
+  <div class="method-detail" id="detail-m4">
+    <h4>💡 Methode 4: Dezimalzahlen</h4>
+    <p>Teile den Zähler durch den Nenner, um die Dezimalzahl zu erhalten.</p>
+    <div style="background:#e8f8f8;border-radius:10px;padding:14px;margin-top:13px;">
+      <span class="frac" style="font-size:1rem;"><span>1</span><span class="line"></span><span>2</span></span> = 1 ÷ 2 = <b>0.5</b><br><br>
+      <span class="frac" style="font-size:1rem;"><span>3</span><span class="line"></span><span>4</span></span> = 3 ÷ 4 = <b>0.75</b><br><br>
+      0.5 &lt; 0.75, also: <span class="frac" style="font-size:1rem;"><span>1</span><span class="line"></span><span>2</span></span> &lt; <span class="frac" style="font-size:1rem;"><span>3</span><span class="line"></span><span>4</span></span>
+    </div>
+    <div style="background:#fff8e1;border-radius:10px;padding:11px;margin-top:9px;font-size:0.9rem;font-weight:600;">⚠️ Manchmal gibt es lange Dezimalzahlen – dann ist Methode 3 einfacher!</div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-secondary" onclick="goTo(0)">← Zurück</button>
+    <button class="btn btn-primary" onclick="goTo(2)">Zum Quiz →</button>
+  </div>
+</div>
+
+<!-- SECTION 2: Quiz (Ordnen) -->
+<div class="ord-section" id="sec2">
+  <div class="section-title">Quiz: Bist du bereit? 🎯</div>
+  <p class="section-intro">Teste dein Wissen! Welcher Bruch ist grösser?</p>
+
+  <div class="quiz-box" id="quizBox">
+    <div class="quiz-progress-wrap">
+      <div class="progress-bar-wrap"><div class="progress-bar" id="quizProgress" style="width:0%"></div></div>
+      <div class="progress-label" id="quizProgressLabel">0 / 6</div>
+    </div>
+    <div class="ord-quiz-question" id="quizQuestion">Welcher Bruch ist grösser?</div>
+    <div class="quiz-fracs" id="quizFracs"></div>
+    <div class="quiz-options" id="quizOptions"></div>
+    <div class="quiz-feedback-ord" id="quizFeedback"></div>
+  </div>
+
+  <div id="quizScore" style="display:none;">
+    <div class="quiz-box score-box-ord">
+      <div class="score-emoji" id="scoreEmoji">🏆</div>
+      <div class="score-num" id="scoreNum">0 / 6</div>
+      <div class="score-text-big" id="scoreText">Super gemacht!</div>
+      <div class="btn-row" style="margin-top:18px;">
+        <button class="btn btn-secondary" onclick="restartQuiz()">🔄 Nochmal</button>
+        <button class="btn btn-primary" onclick="goTo(3)">Sortier-Challenge →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="btn-row"><button class="btn btn-secondary" onclick="goTo(1)">← Zurück</button></div>
+</div>
+
+<!-- SECTION 3: Sortier-Challenge -->
+<div class="ord-section" id="sec3">
+  <div class="section-title">Sortier-Challenge 🧩</div>
+  <p class="section-intro">Klicke auf die Brüche, um sie von klein nach gross in die richtige Reihenfolge zu bringen!</p>
+
+  <div class="sort-area">
+    <h3 style="font-family:'Fredoka One',cursive;color:var(--blue);margin-bottom:4px;">Verfügbare Brüche:</h3>
+    <p style="font-size:0.88rem;color:#999;font-weight:600;margin-bottom:9px;">Klicke auf einen Bruch, um ihn einzufügen.</p>
+    <div class="sort-fracs" id="sortSource"></div>
+    <div class="sort-label">Klein → Gross:</div>
+    <div class="sort-arrows">⬇</div>
+    <div class="sort-drop-zone" id="sortTarget"><span class="placeholder">Hier erscheinen deine Brüche...</span></div>
+    <div class="btn-row" style="margin-top:16px;">
+      <button class="btn btn-secondary" onclick="resetSort()">🔄 Zurücksetzen</button>
+      <button class="btn btn-success" onclick="checkSort()">✅ Überprüfen</button>
+    </div>
+    <div id="sortFeedback" style="text-align:center;font-family:'Fredoka One',cursive;font-size:1.05rem;min-height:34px;margin-top:12px;"></div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-secondary" onclick="goTo(2)">← Zurück</button>
+    <button class="btn btn-primary" onclick="goTo(4)">Zur Zusammenfassung →</button>
+  </div>
+</div>
+
+<!-- SECTION 4: Zusammenfassung -->
+<div class="ord-section" id="sec4">
+  <div class="section-title">Was habe ich gelernt? ✨</div>
+  <p class="section-intro">Hier ist eine Übersicht über alle wichtigen Punkte der heutigen Lektion.</p>
+
+  <div class="summary-grid">
+    <div class="summary-card"><div class="icon">📝</div><h4>Bruchaufbau</h4><p>Zähler (oben) zeigt Teile; Nenner (unten) zeigt, in wie viele Teile geteilt wird.</p></div>
+    <div class="summary-card"><div class="icon">🔢</div><h4>Gleicher Nenner</h4><p>Grösserer Zähler = grösserer Bruch.</p></div>
+    <div class="summary-card"><div class="icon">🔤</div><h4>Gleicher Zähler</h4><p>Grösserer Nenner = kleinerer Bruch.</p></div>
+    <div class="summary-card"><div class="icon">✖️</div><h4>Erweitern</h4><p>Auf gleichen Nenner bringen, dann Zähler vergleichen.</p></div>
+    <div class="summary-card"><div class="icon">💡</div><h4>Dezimalzahlen</h4><p>Zähler ÷ Nenner, dann Kommazahlen vergleichen.</p></div>
+  </div>
+
+  <div class="card">
+    <h3>🔗 Weiterüben auf evulpo</h3>
+    <p>Auf der evulpo-Plattform findest du passende Lernpfade zu diesem Thema:</p>
+    <ul style="margin-top:10px;padding-left:18px;display:flex;flex-direction:column;gap:7px;">
+      <li><a href="https://app.evulpo.com/de/ch/learning-path/317" target="_blank" style="color:var(--blue);font-weight:700;">Lernpfad 317</a></li>
+      <li><a href="https://app.evulpo.com/de/ch/learning-path/320" target="_blank" style="color:var(--blue);font-weight:700;">Lernpfad 320</a></li>
+      <li><a href="https://app.evulpo.com/de/ch/learning-path/325" target="_blank" style="color:var(--blue);font-weight:700;">Lernpfad 325</a></li>
+    </ul>
+  </div>
+
+  <div class="card" style="background:linear-gradient(135deg,var(--orange),var(--yellow));color:#fff;border:none;">
+    <h3 style="color:#fff;">🎉 Gut gemacht!</h3>
+    <p style="color:rgba(255,255,255,0.95);">Du hast Brüche ordnen erfolgreich abgeschlossen. Weiter so!</p>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-secondary" onclick="goTo(0)">🔄 Von vorne beginnen</button>
+    <button class="btn btn-primary" onclick="switchModule('rec')">Weiter zu Brüche rechnen →</button>
+  </div>
+</div>
+
+</div><!-- end module-ord -->
+
+
+<!-- ════════════════════════════════════════════
+  MODULE: RECHNEN
+════════════════════════════════════════════ -->
+<div class="module-panel" id="module-rec">
+
+<!-- HOME -->
+<div class="rec-section active" id="section-home">
+  <div class="section-title">Willkommen! 👋</div>
+  <div class="section-desc">Wähle ein Thema und übe Bruchrechnung Schritt für Schritt.</div>
+
+  <div class="hero-grid">
+    <div class="hero-card" onclick="showTab('verstehen')"><div class="hc-icon">🔵</div><div class="hc-title">Brüche verstehen</div><div class="hc-desc">Bruch ↔ gemischte Zahl</div></div>
+    <div class="hero-card" onclick="showTab('addition')"><div class="hc-icon">➕</div><div class="hc-title">Addition</div><div class="hc-desc">Brüche zusammenzählen</div></div>
+    <div class="hero-card" onclick="showTab('subtraktion')"><div class="hc-icon">➖</div><div class="hc-title">Subtraktion</div><div class="hc-desc">Brüche abziehen</div></div>
+    <div class="hero-card" onclick="showTab('multiplikation')"><div class="hc-icon">✖️</div><div class="hc-title">Multiplikation</div><div class="hc-desc">Zahl mal Bruch</div></div>
+    <div class="hero-card" onclick="showTab('division')"><div class="hc-icon">➗</div><div class="hc-title">Division</div><div class="hc-desc">Brüche teilen</div></div>
+    <div class="hero-card" onclick="showTab('quiz')"><div class="hc-icon">🏆</div><div class="hc-title">Quiz</div><div class="hc-desc">Teste dein Wissen!</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="badge-num">💡</span> Was ist ein Bruch?</div>
     <div class="info-box">
       Ein Bruch hat einen <strong>Zähler</strong> (oben) und einen <strong>Nenner</strong> (unten).<br>
       Der Nenner sagt, in wie viele gleiche Teile das Ganze geteilt wird.<br>
       Der Zähler sagt, wie viele Teile du hast.<br><br>
-      <strong>Beispiel:</strong> <span style="font-size:20px">
-        <span class="frac large"><span class="num">3</span><span class="den">4</span></span>
-      </span> = 3 von 4 gleichen Teilen
+      <strong>Beispiel:</strong> <span style="font-size:20px"><span class="frac large"><span class="num">3</span><span class="den">4</span></span></span> = 3 von 4 gleichen Teilen
     </div>
-
-    <div style="display:flex; gap:24px; flex-wrap:wrap; align-items:flex-start;">
+    <div style="display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start;">
       <div class="pie-wrap">
         <canvas id="home-pie" width="120" height="120"></canvas>
         <div class="pie-label">Kreismodell: <span class="frac small"><span class="num">3</span><span class="den">4</span></span></div>
       </div>
       <div>
-        <div style="font-weight:700; margin-bottom:8px; color:var(--muted); font-size:13px;">BALKENMODELL:</div>
+        <div style="font-weight:700;margin-bottom:7px;color:var(--muted);font-size:12px;">BALKENMODELL:</div>
         <div class="frac-bar-wrap">
-          <div class="frac-bar" style="width:120px; background:var(--yellow);"></div>
-          <div class="frac-bar" style="width:40px; background:var(--border);"></div>
+          <div class="frac-bar" style="width:118px;background:var(--yellow);"></div>
+          <div class="frac-bar" style="width:39px;background:var(--border);"></div>
         </div>
-        <div style="font-size:13px; color:var(--muted); font-weight:600;">3 von 4 Teilen = <span class="frac small"><span class="num">3</span><span class="den">4</span></span></div>
+        <div style="font-size:12px;color:var(--muted);font-weight:600;">3 von 4 Teilen = <span class="frac small"><span class="num">3</span><span class="den">4</span></span></div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ======================== VERSTEHEN ======================== -->
-<div class="section" id="section-verstehen">
+<!-- VERSTEHEN -->
+<div class="rec-section" id="section-verstehen">
   <div class="section-title">💡 Brüche verstehen</div>
   <div class="section-desc">Wandle Brüche in gemischte Zahlen um und umgekehrt.</div>
-
   <div class="info-box">
     <strong>Gemischte Zahl</strong> = ganze Zahl + Bruchanteil<br>
-    <strong>Beispiel:</strong>
-    <span class="frac small"><span class="num">11</span><span class="den">4</span></span> =
-    <span class="mixed-num">2<span class="frac small"><span class="num">3</span><span class="den">4</span></span></span>
-    (weil 11 ÷ 4 = 2 Rest 3)
+    <strong>Beispiel:</strong> <span class="frac small"><span class="num">11</span><span class="den">4</span></span> = <span class="mixed-num">2<span class="frac small"><span class="num">3</span><span class="den">4</span></span></span> (weil 11 ÷ 4 = 2 Rest 3)
   </div>
-
   <div class="card">
-    <div class="card-title"><span class="badge">1</span> Schreibe als gemischte Zahl</div>
+    <div class="card-title"><span class="badge-num">1</span> Schreibe als gemischte Zahl</div>
     <div class="exercise-grid" id="mixed-exercises"></div>
-    <div class="btn-row">
-      <button class="btn btn-check" onclick="checkMixed()">✅ Überprüfen</button>
-      <button class="btn btn-reset" onclick="resetMixed()">🔄 Zurücksetzen</button>
+    <div class="btn-row" style="justify-content:flex-start">
+      <button class="btn-check" onclick="checkMixed()">✅ Überprüfen</button>
+      <button class="btn-reset" onclick="resetMixed()">🔄 Zurücksetzen</button>
     </div>
     <div class="feedback" id="mixed-feedback"></div>
   </div>
-
   <div class="card">
-    <div class="card-title"><span class="badge blue">2</span> Schreibe als Bruch</div>
+    <div class="card-title"><span class="badge-num blue">2</span> Schreibe als Bruch</div>
     <div class="exercise-grid" id="tofrac-exercises"></div>
-    <div class="btn-row">
-      <button class="btn btn-check" onclick="checkToFrac()">✅ Überprüfen</button>
-      <button class="btn btn-reset" onclick="resetToFrac()">🔄 Zurücksetzen</button>
+    <div class="btn-row" style="justify-content:flex-start">
+      <button class="btn-check" onclick="checkToFrac()">✅ Überprüfen</button>
+      <button class="btn-reset" onclick="resetToFrac()">🔄 Zurücksetzen</button>
     </div>
     <div class="feedback" id="tofrac-feedback"></div>
   </div>
-
   <div class="card">
-    <div class="card-title"><span class="badge green">3</span> Interaktiver Kreis</div>
-    <div class="section-desc" style="margin-bottom:12px">Wähle Zähler und Nenner — sieh den Bruch im Kreismodell!</div>
-    <div style="display:flex; gap:20px; flex-wrap:wrap; align-items:flex-start;">
-      <div>
-        <label style="font-weight:700; font-size:14px; display:block; margin-bottom:4px;">Zähler:</label>
-        <input type="range" id="num-slider" min="0" max="12" value="3" oninput="updatePie()" style="width:180px">
-        <span id="num-val" style="font-weight:800; font-size:18px; margin-left:8px; color:var(--orange)">3</span>
-      </div>
-      <div>
-        <label style="font-weight:700; font-size:14px; display:block; margin-bottom:4px;">Nenner:</label>
-        <input type="range" id="den-slider" min="1" max="12" value="4" oninput="updatePie()" style="width:180px">
-        <span id="den-val" style="font-weight:800; font-size:18px; margin-left:8px; color:var(--blue)">4</span>
-      </div>
+    <div class="card-title"><span class="badge-num green">3</span> Interaktiver Kreis</div>
+    <div class="section-desc" style="margin-bottom:10px">Wähle Zähler und Nenner — sieh den Bruch im Kreismodell!</div>
+    <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start;">
+      <div><label style="font-weight:700;font-size:13px;display:block;margin-bottom:4px;">Zähler:</label><input type="range" id="num-slider" min="0" max="12" value="3" oninput="updatePie()" style="width:170px"><span id="num-val" style="font-weight:800;font-size:17px;margin-left:7px;color:var(--orange)">3</span></div>
+      <div><label style="font-weight:700;font-size:13px;display:block;margin-bottom:4px;">Nenner:</label><input type="range" id="den-slider" min="1" max="12" value="4" oninput="updatePie()" style="width:170px"><span id="den-val" style="font-weight:800;font-size:17px;margin-left:7px;color:var(--blue)">4</span></div>
     </div>
-    <div style="margin-top:16px; display:flex; gap:24px; flex-wrap:wrap; align-items:center;">
+    <div style="margin-top:14px;display:flex;gap:22px;flex-wrap:wrap;align-items:center;">
       <canvas id="interactive-pie" width="160" height="160"></canvas>
-      <div id="pie-info" style="font-size:18px; font-weight:700; line-height:2;"></div>
+      <div id="pie-info" style="font-size:17px;font-weight:700;line-height:2;"></div>
     </div>
   </div>
 </div>
 
-<!-- ======================== ADDITION ======================== -->
-<div class="section" id="section-addition">
+<!-- ADDITION -->
+<div class="rec-section" id="section-addition">
   <div class="section-title">➕ Addition mit Brüchen</div>
   <div class="section-desc">Addiere Brüche — mit gleichem und unterschiedlichem Nenner.</div>
-
   <div class="info-box">
-    <strong>Gleicher Nenner:</strong>
-    <span class="frac small"><span class="num">2</span><span class="den">5</span></span> +
-    <span class="frac small"><span class="num">2</span><span class="den">5</span></span> =
-    <span class="frac small"><span class="num">4</span><span class="den">5</span></span>
-    → Zähler addieren, Nenner bleibt!<br>
-    <strong>Verschiedener Nenner:</strong>
-    <span class="frac small"><span class="num">1</span><span class="den">3</span></span> +
-    <span class="frac small"><span class="num">1</span><span class="den">6</span></span> =
-    <span class="frac small"><span class="num">2</span><span class="den">6</span></span> +
-    <span class="frac small"><span class="num">1</span><span class="den">6</span></span> =
-    <span class="frac small"><span class="num">3</span><span class="den">6</span></span> =
-    <span class="frac small"><span class="num">1</span><span class="den">2</span></span>
-    → Gemeinsamen Nenner finden!
+    <strong>Gleicher Nenner:</strong> <span class="frac small"><span class="num">2</span><span class="den">5</span></span> + <span class="frac small"><span class="num">2</span><span class="den">5</span></span> = <span class="frac small"><span class="num">4</span><span class="den">5</span></span> → Zähler addieren, Nenner bleibt!<br>
+    <strong>Verschiedener Nenner:</strong> <span class="frac small"><span class="num">1</span><span class="den">3</span></span> + <span class="frac small"><span class="num">1</span><span class="den">6</span></span> = <span class="frac small"><span class="num">2</span><span class="den">6</span></span> + <span class="frac small"><span class="num">1</span><span class="den">6</span></span> = <span class="frac small"><span class="num">3</span><span class="den">6</span></span> = <span class="frac small"><span class="num">1</span><span class="den">2</span></span> → Gemeinsamen Nenner finden!
   </div>
-
   <div class="card">
-    <div class="card-title"><span class="badge">A</span> Gleicher Nenner — Aufgaben</div>
+    <div class="card-title"><span class="badge-num">A</span> Gleicher Nenner — Aufgaben</div>
     <div class="exercise-grid" id="add-same-exercises"></div>
-    <div class="btn-row">
-      <button class="btn btn-check" onclick="checkAddSame()">✅ Überprüfen</button>
-      <button class="btn btn-reset" onclick="resetAddSame()">🔄 Zurücksetzen</button>
-    </div>
+    <div class="btn-row" style="justify-content:flex-start"><button class="btn-check" onclick="checkAddSame()">✅ Überprüfen</button><button class="btn-reset" onclick="resetAddSame()">🔄 Zurücksetzen</button></div>
     <div class="feedback" id="add-same-feedback"></div>
   </div>
-
   <div class="card">
-    <div class="card-title"><span class="badge blue">B</span> Verschiedener Nenner — Aufgaben</div>
+    <div class="card-title"><span class="badge-num blue">B</span> Verschiedener Nenner — Aufgaben</div>
     <div class="exercise-grid" id="add-diff-exercises"></div>
-    <div class="btn-row">
-      <button class="btn btn-check" onclick="checkAddDiff()">✅ Überprüfen</button>
-      <button class="btn btn-reset" onclick="resetAddDiff()">🔄 Zurücksetzen</button>
-    </div>
+    <div class="btn-row" style="justify-content:flex-start"><button class="btn-check" onclick="checkAddDiff()">✅ Überprüfen</button><button class="btn-reset" onclick="resetAddDiff()">🔄 Zurücksetzen</button></div>
     <div class="feedback" id="add-diff-feedback"></div>
   </div>
-
   <div class="card">
-    <div class="card-title"><span class="badge orange">V</span> Visualisierung: Addition</div>
-    <div style="font-size:14px; font-weight:700; color:var(--muted); margin-bottom:12px">Wähle eine Aufgabe und sieh die Lösung im Kreismodell:</div>
-    <select id="add-viz-select" onchange="drawAddViz()" style="padding:8px 12px; border-radius:8px; border:2px solid var(--border); font-family:'Nunito',sans-serif; font-weight:700; font-size:14px; outline:none;">
+    <div class="card-title"><span class="badge-num orange">V</span> Visualisierung: Addition</div>
+    <div style="font-size:13px;font-weight:700;color:var(--muted);margin-bottom:10px">Wähle eine Aufgabe und sieh die Lösung im Kreismodell:</div>
+    <select id="add-viz-select" onchange="drawAddViz()" style="padding:7px 11px;border-radius:8px;border:2px solid var(--border);font-family:'Nunito',sans-serif;font-weight:700;font-size:13px;outline:none;">
       <option value="1/3+1/6">1/3 + 1/6</option>
       <option value="2/5+2/5">2/5 + 2/5</option>
       <option value="3/4+3/4">3/4 + 3/4</option>
       <option value="1/4+1/8">1/4 + 1/8</option>
       <option value="1/2+1/4">1/2 + 1/4</option>
     </select>
-    <div id="add-viz-area" style="margin-top:16px; display:flex; gap:16px; flex-wrap:wrap; align-items:center;"></div>
+    <div id="add-viz-area" style="margin-top:14px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;"></div>
   </div>
 </div>
 
-<!-- ======================== SUBTRAKTION ======================== -->
-<div class="section" id="section-subtraktion">
+<!-- SUBTRAKTION -->
+<div class="rec-section" id="section-subtraktion">
   <div class="section-title">➖ Subtraktion mit Brüchen</div>
   <div class="section-desc">Ziehe Brüche voneinander ab.</div>
-
   <div class="info-box">
-    <strong>Gleicher Nenner:</strong>
-    <span class="frac small"><span class="num">3</span><span class="den">4</span></span> −
-    <span class="frac small"><span class="num">1</span><span class="den">4</span></span> =
-    <span class="frac small"><span class="num">2</span><span class="den">4</span></span> =
-    <span class="frac small"><span class="num">1</span><span class="den">2</span></span>
-    → Zähler subtrahieren, Nenner bleibt!<br>
-    <strong>Verschiedener Nenner:</strong>
-    <span class="frac small"><span class="num">1</span><span class="den">3</span></span> −
-    <span class="frac small"><span class="num">1</span><span class="den">6</span></span> =
-    <span class="frac small"><span class="num">2</span><span class="den">6</span></span> −
-    <span class="frac small"><span class="num">1</span><span class="den">6</span></span> =
-    <span class="frac small"><span class="num">1</span><span class="den">6</span></span>
+    <strong>Gleicher Nenner:</strong> <span class="frac small"><span class="num">3</span><span class="den">4</span></span> − <span class="frac small"><span class="num">1</span><span class="den">4</span></span> = <span class="frac small"><span class="num">2</span><span class="den">4</span></span> = <span class="frac small"><span class="num">1</span><span class="den">2</span></span> → Zähler subtrahieren, Nenner bleibt!<br>
+    <strong>Verschiedener Nenner:</strong> <span class="frac small"><span class="num">1</span><span class="den">3</span></span> − <span class="frac small"><span class="num">1</span><span class="den">6</span></span> = <span class="frac small"><span class="num">2</span><span class="den">6</span></span> − <span class="frac small"><span class="num">1</span><span class="den">6</span></span> = <span class="frac small"><span class="num">1</span><span class="den">6</span></span>
   </div>
-
   <div class="card">
-    <div class="card-title"><span class="badge">A</span> Gleicher Nenner — Aufgaben</div>
+    <div class="card-title"><span class="badge-num">A</span> Gleicher Nenner — Aufgaben</div>
     <div class="exercise-grid" id="sub-same-exercises"></div>
-    <div class="btn-row">
-      <button class="btn btn-check" onclick="checkSubSame()">✅ Überprüfen</button>
-      <button class="btn btn-reset" onclick="resetSubSame()">🔄 Zurücksetzen</button>
-    </div>
+    <div class="btn-row" style="justify-content:flex-start"><button class="btn-check" onclick="checkSubSame()">✅ Überprüfen</button><button class="btn-reset" onclick="resetSubSame()">🔄 Zurücksetzen</button></div>
     <div class="feedback" id="sub-same-feedback"></div>
   </div>
-
   <div class="card">
-    <div class="card-title"><span class="badge blue">B</span> Verschiedener Nenner — Aufgaben</div>
+    <div class="card-title"><span class="badge-num blue">B</span> Verschiedener Nenner — Aufgaben</div>
     <div class="exercise-grid" id="sub-diff-exercises"></div>
-    <div class="btn-row">
-      <button class="btn btn-check" onclick="checkSubDiff()">✅ Überprüfen</button>
-      <button class="btn btn-reset" onclick="resetSubDiff()">🔄 Zurücksetzen</button>
-    </div>
+    <div class="btn-row" style="justify-content:flex-start"><button class="btn-check" onclick="checkSubDiff()">✅ Überprüfen</button><button class="btn-reset" onclick="resetSubDiff()">🔄 Zurücksetzen</button></div>
     <div class="feedback" id="sub-diff-feedback"></div>
   </div>
 </div>
 
-<!-- ======================== MULTIPLIKATION ======================== -->
-<div class="section" id="section-multiplikation">
+<!-- MULTIPLIKATION -->
+<div class="rec-section" id="section-multiplikation">
   <div class="section-title">✖️ Multiplikation mit Brüchen</div>
   <div class="section-desc">Multipliziere eine ganze Zahl mit einem Bruch.</div>
-
   <div class="info-box">
-    <strong>Zahl × Bruch:</strong>
-    2 ×
-    <span class="frac small"><span class="num">1</span><span class="den">3</span></span> =
-    <span class="frac small"><span class="num">2</span><span class="den">3</span></span>
-    → Zähler multiplizieren, Nenner bleibt!<br>
-    <strong>Stunden-Trick:</strong>
-    <span class="frac small"><span class="num">1</span><span class="den">3</span></span> h = 20 min,
-    2 × 20 min = 40 min =
-    <span class="frac small"><span class="num">2</span><span class="den">3</span></span> h ✓
+    <strong>Zahl × Bruch:</strong> 2 × <span class="frac small"><span class="num">1</span><span class="den">3</span></span> = <span class="frac small"><span class="num">2</span><span class="den">3</span></span> → Zähler multiplizieren, Nenner bleibt!<br>
+    <strong>Stunden-Trick:</strong> <span class="frac small"><span class="num">1</span><span class="den">3</span></span> h = 20 min, 2 × 20 min = 40 min = <span class="frac small"><span class="num">2</span><span class="den">3</span></span> h ✓
   </div>
-
   <div class="card">
-    <div class="card-title"><span class="badge">1</span> Aufgaben</div>
+    <div class="card-title"><span class="badge-num">1</span> Aufgaben</div>
     <div class="exercise-grid" id="mult-exercises"></div>
-    <div class="btn-row">
-      <button class="btn btn-check" onclick="checkMult()">✅ Überprüfen</button>
-      <button class="btn btn-reset" onclick="resetMult()">🔄 Zurücksetzen</button>
-    </div>
+    <div class="btn-row" style="justify-content:flex-start"><button class="btn-check" onclick="checkMult()">✅ Überprüfen</button><button class="btn-reset" onclick="resetMult()">🔄 Zurücksetzen</button></div>
     <div class="feedback" id="mult-feedback"></div>
   </div>
-
   <div class="card">
-    <div class="card-title"><span class="badge blue">V</span> Visualisierung</div>
+    <div class="card-title"><span class="badge-num blue">V</span> Visualisierung</div>
     <canvas id="mult-canvas" width="400" height="80"></canvas>
-    <div style="display:flex; gap:12px; margin-top:12px; flex-wrap:wrap; align-items:center;">
-      <label style="font-weight:700; font-size:14px">Faktor:</label>
-      <input type="range" id="mult-factor" min="1" max="5" value="2" oninput="drawMult()" style="width:120px">
-      <span id="mult-factor-val" style="font-weight:800; color:var(--orange)">2</span>
-      <label style="font-weight:700; font-size:14px; margin-left:8px">Bruch:</label>
-      <select id="mult-frac-sel" onchange="drawMult()" style="padding:6px 10px; border-radius:8px; border:2px solid var(--border); font-family:'Nunito',sans-serif; font-weight:700;">
-        <option value="1/3">1/3</option>
-        <option value="1/4">1/4</option>
-        <option value="1/2">1/2</option>
-        <option value="2/3">2/3</option>
-        <option value="3/4">3/4</option>
+    <div style="display:flex;gap:10px;margin-top:11px;flex-wrap:wrap;align-items:center;">
+      <label style="font-weight:700;font-size:13px">Faktor:</label>
+      <input type="range" id="mult-factor" min="1" max="5" value="2" oninput="drawMult()" style="width:110px">
+      <span id="mult-factor-val" style="font-weight:800;color:var(--orange)">2</span>
+      <label style="font-weight:700;font-size:13px;margin-left:7px">Bruch:</label>
+      <select id="mult-frac-sel" onchange="drawMult()" style="padding:5px 9px;border-radius:8px;border:2px solid var(--border);font-family:'Nunito',sans-serif;font-weight:700;">
+        <option value="1/3">1/3</option><option value="1/4">1/4</option><option value="1/2">1/2</option><option value="2/3">2/3</option><option value="3/4">3/4</option>
       </select>
     </div>
-    <div id="mult-result-text" style="margin-top:12px; font-size:18px; font-weight:800;"></div>
+    <div id="mult-result-text" style="margin-top:11px;font-size:17px;font-weight:800;"></div>
   </div>
 </div>
 
-<!-- ======================== DIVISION ======================== -->
-<div class="section" id="section-division">
+<!-- DIVISION -->
+<div class="rec-section" id="section-division">
   <div class="section-title">➗ Division mit Brüchen</div>
   <div class="section-desc">Teile Brüche durch ganze Zahlen.</div>
-
   <div class="info-box">
-    <strong>Bruch ÷ Zahl:</strong>
-    <span class="frac small"><span class="num">1</span><span class="den">2</span></span> ÷ 2 =
-    <span class="frac small"><span class="num">1</span><span class="den">4</span></span>
-    → Nenner multiplizieren!<br>
-    <strong>Stunden-Trick:</strong>
-    <span class="frac small"><span class="num">1</span><span class="den">2</span></span> h = 30 min,
-    30 min ÷ 2 = 15 min =
-    <span class="frac small"><span class="num">1</span><span class="den">4</span></span> h ✓<br><br>
-    <strong>Ganze Zahl ÷ Zahl:</strong>
-    3 ÷ 4 =
-    <span class="frac small"><span class="num">3</span><span class="den">4</span></span>
-    → Zähler = erste Zahl, Nenner = zweite Zahl
+    <strong>Bruch ÷ Zahl:</strong> <span class="frac small"><span class="num">1</span><span class="den">2</span></span> ÷ 2 = <span class="frac small"><span class="num">1</span><span class="den">4</span></span> → Nenner multiplizieren!<br>
+    <strong>Stunden-Trick:</strong> <span class="frac small"><span class="num">1</span><span class="den">2</span></span> h = 30 min, 30 min ÷ 2 = 15 min = <span class="frac small"><span class="num">1</span><span class="den">4</span></span> h ✓<br><br>
+    <strong>Ganze Zahl ÷ Zahl:</strong> 3 ÷ 4 = <span class="frac small"><span class="num">3</span><span class="den">4</span></span> → Zähler = erste Zahl, Nenner = zweite Zahl
   </div>
-
   <div class="card">
-    <div class="card-title"><span class="badge">1</span> Bruch ÷ Zahl</div>
+    <div class="card-title"><span class="badge-num">1</span> Bruch ÷ Zahl</div>
     <div class="exercise-grid" id="div-frac-exercises"></div>
-    <div class="btn-row">
-      <button class="btn btn-check" onclick="checkDivFrac()">✅ Überprüfen</button>
-      <button class="btn btn-reset" onclick="resetDivFrac()">🔄 Zurücksetzen</button>
-    </div>
+    <div class="btn-row" style="justify-content:flex-start"><button class="btn-check" onclick="checkDivFrac()">✅ Überprüfen</button><button class="btn-reset" onclick="resetDivFrac()">🔄 Zurücksetzen</button></div>
     <div class="feedback" id="div-frac-feedback"></div>
   </div>
-
   <div class="card">
-    <div class="card-title"><span class="badge blue">2</span> Ganze Zahl ÷ Zahl = Bruch</div>
+    <div class="card-title"><span class="badge-num blue">2</span> Ganze Zahl ÷ Zahl = Bruch</div>
     <div class="exercise-grid" id="div-whole-exercises"></div>
-    <div class="btn-row">
-      <button class="btn btn-check" onclick="checkDivWhole()">✅ Überprüfen</button>
-      <button class="btn btn-reset" onclick="resetDivWhole()">🔄 Zurücksetzen</button>
-    </div>
+    <div class="btn-row" style="justify-content:flex-start"><button class="btn-check" onclick="checkDivWhole()">✅ Überprüfen</button><button class="btn-reset" onclick="resetDivWhole()">🔄 Zurücksetzen</button></div>
     <div class="feedback" id="div-whole-feedback"></div>
   </div>
 </div>
 
-<!-- ======================== QUIZ ======================== -->
-<div class="section" id="section-quiz">
+<!-- QUIZ (Rechnen) -->
+<div class="rec-section" id="section-quiz">
   <div class="section-title">🎯 Quiz — Teste dein Wissen!</div>
   <div class="section-desc">Beantworte 10 Fragen zu allen Themen.</div>
 
@@ -920,18 +1151,15 @@
       <span class="score-text">Punkte:</span>
       <span class="score-count" id="quiz-score">0</span>
       <span class="score-text">/ <span id="quiz-total">0</span></span>
-      <span style="margin-left:auto; font-size:14px; font-weight:700; color:var(--muted)">Frage <span id="quiz-q-num">1</span> / 10</span>
+      <span style="margin-left:auto;font-size:13px;font-weight:700;color:var(--muted)">Frage <span id="quiz-q-num">1</span> / 10</span>
     </div>
-    <div class="quiz-progress" id="quiz-progress"></div>
-
+    <div class="quiz-dots" id="quiz-progress"></div>
     <div class="card">
-      <div class="quiz-question" id="quiz-question"></div>
-      <div class="quiz-options" id="quiz-options"></div>
+      <div class="rec-quiz-question" id="quiz-question"></div>
+      <div class="quiz-options-rec" id="quiz-options"></div>
       <div class="feedback" id="quiz-feedback"></div>
-      <div class="btn-row">
-        <button class="btn btn-primary" id="quiz-next-btn" onclick="nextQuizQuestion()" style="display:none">
-          Weiter →
-        </button>
+      <div class="btn-row" style="justify-content:flex-start;margin-top:14px;">
+        <button class="btn-primary-r" id="quiz-next-btn" onclick="nextQuizQuestion()" style="display:none">Weiter →</button>
       </div>
     </div>
   </div>
@@ -940,554 +1168,327 @@
     <div class="result-emoji" id="result-emoji">🎉</div>
     <div class="result-title" id="result-title">Super gemacht!</div>
     <div class="result-score" id="result-score"></div>
-    <button class="btn btn-primary" onclick="startQuiz()">🔄 Nochmal spielen</button>
+    <button class="btn-primary-r" onclick="startQuiz()">🔄 Nochmal spielen</button>
   </div>
 </div>
 
+</div><!-- end module-rec -->
+
 </main>
 
-<button id="print-btn" onclick="window.print()">🖨️ Drucken (A4)</button>
+<!-- PDF BUTTON -->
+<div class="pdf-bar">
+  <button class="btn btn-secondary" onclick="window.print()">🖨️ Als PDF drucken (DIN A4)</button>
+  <small>Schule Rothrist · Klasse 5c · Mathematik – Brüche ordnen &amp; rechnen</small>
+</div>
 
 <script>
-// ======================== UTILITY ========================
-function gcd(a,b){ return b===0?a:gcd(b,a%b); }
-function simplify(n,d){ const g=gcd(Math.abs(n),Math.abs(d)); return [n/g,d/g]; }
-function lcm(a,b){ return a*b/gcd(a,b); }
-function fracHTML(n,d,cls=''){
-  return `<span class="frac ${cls}"><span class="num">${n}</span><span class="den">${d}</span></span>`;
-}
-function fracInputHTML(id,size=44){
-  return `<span class="frac-input" id="fi-${id}">
-    <input type="text" id="inp-${id}-num" maxlength="4" placeholder="?">
-    <span class="frac-line"></span>
-    <input type="text" id="inp-${id}-den" maxlength="4" placeholder="?">
-  </span>`;
-}
-function singleInputHTML(id){
-  return `<input type="text" class="answer-input" id="inp-${id}" maxlength="6" placeholder="?">`;
+// ═══════════════════════════════════════════════
+//  MODULE SWITCHING
+// ═══════════════════════════════════════════════
+let activeModule = 'ord';
+
+function switchModule(mod) {
+  activeModule = mod;
+  document.getElementById('module-ord').classList.toggle('active', mod === 'ord');
+  document.getElementById('module-rec').classList.toggle('active', mod === 'rec');
+  document.getElementById('navDots').style.display  = mod === 'ord' ? 'flex' : 'none';
+  document.getElementById('rechnenTabs').classList.toggle('visible', mod === 'rec');
+  document.getElementById('mod-tab-ord').className = 'module-tab ' + (mod === 'ord' ? 'active-ord' : 'inactive');
+  document.getElementById('mod-tab-rec').className = 'module-tab ' + (mod === 'rec' ? 'active-rec' : 'inactive');
+  window.scrollTo({top:0, behavior:'smooth'});
+  localStorage.setItem('brueche-module', mod);
+  if (mod === 'rec') {
+    const savedTab = localStorage.getItem('bruche-tab') || 'home';
+    showTab(savedTab);
+  }
 }
 
-function getFracInput(id){
-  const n = document.getElementById(`inp-${id}-num`);
-  const d = document.getElementById(`inp-${id}-den`);
-  if(!n||!d) return null;
-  return {n: parseInt(n.value), d: parseInt(d.value), elN:n, elD:d, wrap: document.getElementById(`fi-${id}`)};
-}
-function markFracInput(id, correct){
-  const fi = document.getElementById(`fi-${id}`);
-  if(!fi) return;
-  fi.classList.remove('correct','wrong');
-  fi.classList.add(correct?'correct':'wrong');
-}
-function markInput(id, correct){
-  const el = document.getElementById(`inp-${id}`);
-  if(!el) return;
-  el.classList.remove('correct','wrong');
-  el.classList.add(correct?'correct':'wrong');
-}
-function showFeedback(id, correct, msg){
-  const el = document.getElementById(id);
-  el.className = 'feedback show ' + (correct?'success':'error');
-  el.innerHTML = (correct?'✅ ':'❌ ') + msg;
-}
-function resetFeedback(id){
-  const el = document.getElementById(id);
-  el.className = 'feedback';
-  el.innerHTML = '';
-}
-function clearInputClasses(inputs){
-  inputs.forEach(id=>{
-    const e = document.getElementById(id);
-    if(e) e.classList.remove('correct','wrong');
-    const fi = document.getElementById('fi-'+id);
-    if(fi) fi.classList.remove('correct','wrong');
-  });
+// ═══════════════════════════════════════════════
+//  ORDNEN – NAVIGATION
+// ═══════════════════════════════════════════════
+let currentSection = 0;
+
+function goTo(idx) {
+  document.querySelectorAll('.ord-section').forEach((s,i) => s.classList.toggle('active', i === idx));
+  document.querySelectorAll('.dot').forEach((d,i) => d.classList.toggle('active', i === idx));
+  currentSection = idx;
+  window.scrollTo({top:0, behavior:'smooth'});
+  if (idx === 2) initQuiz();
+  if (idx === 3) initSort();
+  localStorage.setItem('bruche-ord-section', idx);
 }
 
-// ======================== TABS ========================
+// ═══════════════════════════════════════════════
+//  ORDNEN – PIE CHART DEMO
+// ═══════════════════════════════════════════════
+function showPie(num, den) {
+  const display = document.getElementById('pie-display');
+  const r = 70, cx = 80, cy = 80;
+  function slice(s,e){ const a=(s-90)*Math.PI/180, b=(e-90)*Math.PI/180; const x1=cx+r*Math.cos(a),y1=cy+r*Math.sin(a),x2=cx+r*Math.cos(b),y2=cy+r*Math.sin(b); const lg=(e-s)>180?1:0; return `M${cx},${cy} L${x1},${y1} A${r},${r} 0 ${lg},1 ${x2},${y2} Z`; }
+  const step = 360/den;
+  let svg = `<svg class="pie" viewBox="0 0 160 160" width="130" height="130">`;
+  for(let i=0;i<den;i++) svg+=`<path d="${slice(i*step,(i+1)*step)}" fill="${i<num?'#FF6B35':'#eee'}" stroke="#fff" stroke-width="2"/>`;
+  svg += `</svg>`;
+  display.innerHTML = `<div class="frac-circle-wrap">${svg}<div class="frac-label">${num}/${den}</div></div>
+    <div style="font-size:.95rem;font-weight:700;color:#555;max-width:200px;text-align:center;"><b>${num}</b> von <b>${den}</b> gleich grossen Teilen.<br><br>Als Dezimalzahl: <b>${(num/den).toFixed(3).replace(/\.?0+$/,'')}</b></div>`;
+}
+
+// ═══════════════════════════════════════════════
+//  ORDNEN – METHODEN
+// ═══════════════════════════════════════════════
+let activeMethod = null;
+function showMethod(m) {
+  document.querySelectorAll('.method-detail').forEach(d => d.classList.remove('open'));
+  const detail = document.getElementById('detail-' + m);
+  if (activeMethod === m) { activeMethod = null; return; }
+  detail.classList.add('open');
+  activeMethod = m;
+  detail.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+// ═══════════════════════════════════════════════
+//  ORDNEN – QUIZ
+// ═══════════════════════════════════════════════
+const quizData = [
+  { a:[3,8], b:[5,8], correct:'b', hint:'Gleicher Nenner – vergleiche Zähler: 5 > 3' },
+  { a:[3,4], b:[3,8], correct:'a', hint:'Gleicher Zähler – kleinerer Nenner ist grösser' },
+  { a:[2,3], b:[3,5], correct:'a', hint:'Erweitern auf 15: 10/15 > 9/15' },
+  { a:[1,2], b:[1,4], correct:'a', hint:'Gleicher Zähler – 2 ist kleiner als 4' },
+  { a:[7,12], b:[4,12], correct:'a', hint:'Gleicher Nenner – 7 > 4' },
+  { a:[3,5], b:[2,3], correct:'b', hint:'Erweitern auf 15: 9/15 < 10/15' },
+];
+let qIdx=0, qScore=0, qAnswered=false;
+
+function initQuiz() {
+  qIdx=0; qScore=0;
+  document.getElementById('quizScore').style.display='none';
+  document.getElementById('quizBox').style.display='';
+  showQuestion();
+}
+function showQuestion() {
+  if(qIdx>=quizData.length){showFinalScore();return;}
+  const q=quizData[qIdx];
+  qAnswered=false;
+  document.getElementById('quizProgress').style.width=(qIdx/quizData.length*100)+'%';
+  document.getElementById('quizProgressLabel').textContent=qIdx+' / '+quizData.length;
+  document.getElementById('quizQuestion').textContent='Welcher Bruch ist grösser?';
+  document.getElementById('quizFeedback').textContent='';
+  document.getElementById('quizFracs').innerHTML=`
+    <div class="frac-big"><div class="num">${q.a[0]}</div><div class="divline"></div><div class="den">${q.a[1]}</div></div>
+    <span style="font-family:'Fredoka One',cursive;font-size:1.3rem;color:#ccc;">vs</span>
+    <div class="frac-big"><div class="num">${q.b[0]}</div><div class="divline"></div><div class="den">${q.b[1]}</div></div>`;
+  document.getElementById('quizOptions').innerHTML=`
+    <button class="quiz-btn" onclick="answer('a')">${q.a[0]}/${q.a[1]}</button>
+    <button class="quiz-btn" onclick="answer('b')">${q.b[0]}/${q.b[1]}</button>
+    <button class="quiz-btn" onclick="answer('same')">Gleich gross</button>`;
+}
+function answer(choice) {
+  if(qAnswered) return;
+  qAnswered=true;
+  const q=quizData[qIdx];
+  const btns=document.querySelectorAll('.quiz-btn');
+  const cm={'a':0,'b':1,'same':2};
+  btns.forEach(b=>b.disabled=true);
+  if(choice===q.correct){
+    btns[cm[choice]].classList.add('correct');
+    document.getElementById('quizFeedback').innerHTML=`<span class="feedback-correct">✅ Richtig! ${q.hint}</span>`;
+    qScore++;
+  } else {
+    btns[cm[choice]].classList.add('wrong');
+    btns[cm[q.correct]].classList.add('correct');
+    document.getElementById('quizFeedback').innerHTML=`<span class="feedback-wrong">❌ Fast! ${q.hint}</span>`;
+  }
+  qIdx++;
+  setTimeout(showQuestion,1800);
+}
+function showFinalScore() {
+  document.getElementById('quizBox').style.display='none';
+  document.getElementById('quizScore').style.display='';
+  document.getElementById('scoreNum').textContent=qScore+' / '+quizData.length;
+  const pct=qScore/quizData.length;
+  let emoji,text;
+  if(pct===1){emoji='🏆';text='Perfekt! Du bist ein Bruch-Profi!';}
+  else if(pct>=0.67){emoji='⭐';text='Super! Noch ein bisschen üben und du hast es drauf!';}
+  else{emoji='💪';text='Gut versucht! Lies nochmal die Methoden durch!';}
+  document.getElementById('scoreEmoji').textContent=emoji;
+  document.getElementById('scoreText').textContent=text;
+}
+function restartQuiz(){document.getElementById('quizScore').style.display='none';document.getElementById('quizBox').style.display='';initQuiz();}
+
+// ═══════════════════════════════════════════════
+//  ORDNEN – SORT CHALLENGE
+// ═══════════════════════════════════════════════
+const sortSet=[{n:1,d:2},{n:3,d:4},{n:1,d:3},{n:5,d:6},{n:2,d:3}];
+const sortCorrect=[...sortSet].sort((a,b)=>a.n/a.d-b.n/b.d);
+let sortSource=[],sortTarget=[];
+
+function initSort(){sortSource=[...sortSet].sort(()=>Math.random()-.5);sortTarget=[];renderSort();document.getElementById('sortFeedback').textContent='';}
+function renderSort(){
+  const src=document.getElementById('sortSource'),tgt=document.getElementById('sortTarget');
+  src.innerHTML=sortSource.map((f,i)=>`<div class="sort-frac" onclick="addToTarget(${i})" title="Hinzufügen"><div class="snum">${f.n}</div><div class="sdivline"></div><div class="sden">${f.d}</div></div>`).join('');
+  if(sortTarget.length===0){tgt.innerHTML=`<span class="placeholder">Hier erscheinen deine Brüche...</span>`;}
+  else{tgt.innerHTML=sortTarget.map((f,i)=>`<div class="sort-frac" onclick="removeFromTarget(${i})" title="Entfernen" style="background:#fff0eb;border-color:var(--orange);"><div class="snum">${f.n}</div><div class="sdivline"></div><div class="sden">${f.d}</div></div>`).join('');}
+}
+function addToTarget(idx){sortTarget.push(sortSource[idx]);sortSource.splice(idx,1);renderSort();document.getElementById('sortFeedback').textContent='';}
+function removeFromTarget(idx){sortSource.push(sortTarget[idx]);sortTarget.splice(idx,1);renderSort();document.getElementById('sortFeedback').textContent='';}
+function resetSort(){initSort();}
+function checkSort(){
+  if(sortTarget.length<sortSet.length){document.getElementById('sortFeedback').innerHTML=`<span style="color:var(--orange)">⚠️ Füge zuerst alle Brüche hinzu!</span>`;return;}
+  const correct=sortTarget.every((f,i)=>f.n===sortCorrect[i].n&&f.d===sortCorrect[i].d);
+  if(correct){document.getElementById('sortFeedback').innerHTML=`<span style="color:var(--teal)">🎉 Perfekt! Du hast alle Brüche richtig sortiert!</span>`;}
+  else{const hint=sortCorrect.map(f=>f.n+'/'+f.d).join(' < ');document.getElementById('sortFeedback').innerHTML=`<span style="color:#FF4444">❌ Nicht ganz. Richtige Reihenfolge: <b>${hint}</b></span>`;}
+}
+
+// ═══════════════════════════════════════════════
+//  RECHNEN – UTILITY
+// ═══════════════════════════════════════════════
+function gcd(a,b){return b===0?a:gcd(b,a%b);}
+function simplify(n,d){const g=gcd(Math.abs(n),Math.abs(d));return [n/g,d/g];}
+function lcm(a,b){return a*b/gcd(a,b);}
+function fracHTML(n,d,cls=''){return `<span class="frac ${cls}"><span class="num">${n}</span><span class="den">${d}</span></span>`;}
+function fracInputHTML(id){return `<span class="frac-input" id="fi-${id}"><input type="text" id="inp-${id}-num" maxlength="4" placeholder="?"><span class="frac-line"></span><input type="text" id="inp-${id}-den" maxlength="4" placeholder="?"></span>`;}
+function singleInputHTML(id){return `<input type="text" class="answer-input" id="inp-${id}" maxlength="6" placeholder="?">`;}
+function getFracInput(id){const n=document.getElementById(`inp-${id}-num`),d=document.getElementById(`inp-${id}-den`);if(!n||!d)return null;return{n:parseInt(n.value),d:parseInt(d.value),elN:n,elD:d,wrap:document.getElementById(`fi-${id}`)};}
+function markFracInput(id,correct){const fi=document.getElementById(`fi-${id}`);if(!fi)return;fi.classList.remove('correct','wrong');fi.classList.add(correct?'correct':'wrong');}
+function markInput(id,correct){const el=document.getElementById(`inp-${id}`);if(!el)return;el.classList.remove('correct','wrong');el.classList.add(correct?'correct':'wrong');}
+function showFeedback(id,correct,msg){const el=document.getElementById(id);el.className='feedback show '+(correct?'success':'error');el.innerHTML=(correct?'✅ ':'❌ ')+msg;}
+function resetFeedback(id){const el=document.getElementById(id);el.className='feedback';el.innerHTML='';}
+function clearFI(id){['num','den'].forEach(p=>{const e=document.getElementById(`inp-${id}-${p}`);if(e){e.value='';e.classList.remove('correct','wrong');}});const fi=document.getElementById('fi-'+id);if(fi)fi.classList.remove('correct','wrong');}
+
+// ═══════════════════════════════════════════════
+//  RECHNEN – TABS
+// ═══════════════════════════════════════════════
 function showTab(name){
-  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.rec-section').forEach(s=>s.classList.remove('active'));
   document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
-  document.getElementById('section-'+name).classList.add('active');
-  document.getElementById('tab-'+name).classList.add('active');
+  const sec=document.getElementById('section-'+name), tab=document.getElementById('tab-'+name);
+  if(sec) sec.classList.add('active');
+  if(tab) tab.classList.add('active');
   window.scrollTo({top:0,behavior:'smooth'});
-
+  localStorage.setItem('bruche-tab',name);
   if(name==='quiz') startQuiz();
-  if(name==='addition') { buildAddSame(); buildAddDiff(); drawAddViz(); }
-  if(name==='subtraktion') { buildSubSame(); buildSubDiff(); }
-  if(name==='multiplikation') { buildMult(); drawMult(); }
-  if(name==='division') { buildDivFrac(); buildDivWhole(); }
-  if(name==='verstehen') { buildMixed(); buildToFrac(); updatePie(); }
-  if(name==='home') { drawHomePie(); }
+  if(name==='addition'){buildAddSame();buildAddDiff();drawAddViz();}
+  if(name==='subtraktion'){buildSubSame();buildSubDiff();}
+  if(name==='multiplikation'){buildMult();drawMult();}
+  if(name==='division'){buildDivFrac();buildDivWhole();}
+  if(name==='verstehen'){buildMixed();buildToFrac();updatePie();}
+  if(name==='home'){drawHomePie();}
 }
 
-// ======================== HOME PIE ========================
-function drawHomePie(){
-  const c = document.getElementById('home-pie');
-  if(!c) return;
-  const ctx = c.getContext('2d');
-  drawPieChart(ctx, 120, 60, 50, 3, 4, '#F5C842', '#E2E8F0');
-}
-
-function drawPieChart(ctx, size, cx, cy, num, den, fillColor, emptyColor){
+// ═══════════════════════════════════════════════
+//  RECHNEN – PIE CHARTS
+// ═══════════════════════════════════════════════
+function drawHomePie(){const c=document.getElementById('home-pie');if(!c)return;drawPieChart(c.getContext('2d'),120,60,50,3,4,'#F5C842','#E2E8F0');}
+function drawPieChart(ctx,size,cx,cy,num,den,fillColor,emptyColor){
   ctx.clearRect(0,0,size,size);
-  const r = Math.min(cx,cy)-4;
+  const r=Math.min(cx,cy)-4;
   for(let i=0;i<den;i++){
-    const start = -Math.PI/2 + i*(2*Math.PI/den);
-    const end = start + 2*Math.PI/den;
-    ctx.beginPath();
-    ctx.moveTo(cx,cy);
-    ctx.arc(cx,cy,r,start,end);
-    ctx.closePath();
-    ctx.fillStyle = i < num ? fillColor : emptyColor;
-    ctx.fill();
-    ctx.strokeStyle = '#fff';
-    ctx.lineWidth = 2;
-    ctx.stroke();
+    const s=-Math.PI/2+i*(2*Math.PI/den),e=s+2*Math.PI/den;
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,s,e);ctx.closePath();
+    ctx.fillStyle=i<num?fillColor:emptyColor;ctx.fill();
+    ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
   }
-  ctx.beginPath();
-  ctx.arc(cx,cy,r,0,2*Math.PI);
-  ctx.strokeStyle = '#94a3b8';
-  ctx.lineWidth = 2;
-  ctx.stroke();
+  ctx.beginPath();ctx.arc(cx,cy,r,0,2*Math.PI);ctx.strokeStyle='#94a3b8';ctx.lineWidth=2;ctx.stroke();
 }
-
-// ======================== INTERACTIVE PIE ========================
 function updatePie(){
-  const num = parseInt(document.getElementById('num-slider').value);
-  const den = parseInt(document.getElementById('den-slider').value);
-  document.getElementById('num-val').textContent = num;
-  document.getElementById('den-val').textContent = den;
-  const c = document.getElementById('interactive-pie');
-  const ctx = c.getContext('2d');
-  drawPieChart(ctx, 160, 80, 80, Math.min(num,den*3), den, '#F5C842', '#E2E8F0');
-
-  let info = `<b style="color:var(--orange)">${fracHTML(num,den,'large')}</b>`;
-  if(num > den){
-    const whole = Math.floor(num/den);
-    const rem = num%den;
-    const [sn,sd] = simplify(rem,den);
-    info += `<br>= <b>${whole}${rem>0?fracHTML(sn,sd,''):'ganze'}</b> (gemischte Zahl)`;
-  } else if(num === den){
-    info += `<br>= <b>1</b> (ganzes)`;
-  }
-  const [sn,sd] = simplify(num,den);
-  if(sn!==num || sd!==den) info += `<br>= ${fracHTML(sn,sd,'')} (vereinfacht)`;
-  document.getElementById('pie-info').innerHTML = info;
+  const num=parseInt(document.getElementById('num-slider').value),den=parseInt(document.getElementById('den-slider').value);
+  document.getElementById('num-val').textContent=num;document.getElementById('den-val').textContent=den;
+  drawPieChart(document.getElementById('interactive-pie').getContext('2d'),160,80,80,Math.min(num,den*3),den,'#F5C842','#E2E8F0');
+  let info=`<b style="color:var(--orange)">${fracHTML(num,den,'large')}</b>`;
+  if(num>den){const whole=Math.floor(num/den),rem=num%den,[sn,sd]=simplify(rem,den);info+=`<br>= <b>${whole}${rem>0?fracHTML(sn,sd,''):'ganze'}</b> (gemischte Zahl)`;}
+  else if(num===den){info+=`<br>= <b>1</b> (ganzes)`;}
+  const[sn,sd]=simplify(num,den);if(sn!==num||sd!==den)info+=`<br>= ${fracHTML(sn,sd,'')} (vereinfacht)`;
+  document.getElementById('pie-info').innerHTML=info;
 }
 
-// ======================== VERSTEHEN EXERCISES ========================
-const mixedData = [
-  {n:7,d:3,w:2,r:1},{n:8,d:3,w:2,r:2},{n:11,d:3,w:3,r:2},
-  {n:3,d:2,w:1,r:1},{n:9,d:2,w:4,r:1},{n:5,d:2,w:2,r:1}
-];
-function buildMixed(){
-  const container = document.getElementById('mixed-exercises');
-  container.innerHTML = mixedData.map((q,i)=>`
-    <div class="exercise-item">
-      <div class="exercise-label">Aufgabe ${i+1}</div>
-      <div class="exercise-row">
-        ${fracHTML(q.n,q.d,'large')} <span class="eq">=</span>
-        <input type="text" class="answer-input" id="mixed-w-${i}" placeholder="?" style="width:44px">
-        ${fracInputHTML('mixed-r-'+i)}
-      </div>
-    </div>`).join('');
-}
-function checkMixed(){
-  let ok=0;
-  mixedData.forEach((q,i)=>{
-    const w = parseInt(document.getElementById(`mixed-w-${i}`).value);
-    const fi = getFracInput(`mixed-r-${i}`);
-    const [sn,sd] = simplify(q.r,q.d);
-    const wOk = w===q.w;
-    const fOk = fi && (fi.n===sn && fi.d===sd || fi.n===q.r && fi.d===q.d);
-    document.getElementById(`mixed-w-${i}`).classList.remove('correct','wrong');
-    document.getElementById(`mixed-w-${i}`).classList.add(wOk?'correct':'wrong');
-    markFracInput(`mixed-r-${i}`, fOk);
-    if(wOk&&fOk) ok++;
-  });
-  showFeedback('mixed-feedback', ok===mixedData.length,
-    ok===mixedData.length ? `Alle ${ok} Aufgaben richtig! 🎉` : `${ok} von ${mixedData.length} richtig. Schau nochmals hin.`);
-}
-function resetMixed(){
-  mixedData.forEach((_,i)=>{
-    const w=document.getElementById(`mixed-w-${i}`);
-    w.value=''; w.classList.remove('correct','wrong');
-    ['num','den'].forEach(p=>{const e=document.getElementById(`inp-mixed-r-${i}-${p}`); if(e){e.value=''; e.classList.remove('correct','wrong');}});
-    const fi=document.getElementById(`fi-mixed-r-${i}`); if(fi) fi.classList.remove('correct','wrong');
-  });
-  resetFeedback('mixed-feedback');
-}
+// ═══════════════════════════════════════════════
+//  RECHNEN – VERSTEHEN
+// ═══════════════════════════════════════════════
+const mixedData=[{n:7,d:3,w:2,r:1},{n:8,d:3,w:2,r:2},{n:11,d:3,w:3,r:2},{n:3,d:2,w:1,r:1},{n:9,d:2,w:4,r:1},{n:5,d:2,w:2,r:1}];
+function buildMixed(){document.getElementById('mixed-exercises').innerHTML=mixedData.map((q,i)=>`<div class="exercise-item"><div class="exercise-label">Aufgabe ${i+1}</div><div class="exercise-row">${fracHTML(q.n,q.d,'large')} <span class="eq">=</span><input type="text" class="answer-input" id="mixed-w-${i}" placeholder="?" style="width:42px">${fracInputHTML('mixed-r-'+i)}</div></div>`).join('');}
+function checkMixed(){let ok=0;mixedData.forEach((q,i)=>{const w=parseInt(document.getElementById(`mixed-w-${i}`).value),fi=getFracInput(`mixed-r-${i}`);const[sn,sd]=simplify(q.r,q.d),wOk=w===q.w,fOk=fi&&(fi.n===sn&&fi.d===sd||fi.n===q.r&&fi.d===q.d);document.getElementById(`mixed-w-${i}`).classList.remove('correct','wrong');document.getElementById(`mixed-w-${i}`).classList.add(wOk?'correct':'wrong');markFracInput(`mixed-r-${i}`,fOk);if(wOk&&fOk)ok++;});showFeedback('mixed-feedback',ok===mixedData.length,ok===mixedData.length?`Alle ${ok} Aufgaben richtig! 🎉`:`${ok} von ${mixedData.length} richtig.`);}
+function resetMixed(){mixedData.forEach((_,i)=>{const w=document.getElementById(`mixed-w-${i}`);w.value='';w.classList.remove('correct','wrong');['num','den'].forEach(p=>{const e=document.getElementById(`inp-mixed-r-${i}-${p}`);if(e){e.value='';e.classList.remove('correct','wrong');}});const fi=document.getElementById(`fi-mixed-r-${i}`);if(fi)fi.classList.remove('correct','wrong');});resetFeedback('mixed-feedback');}
 
-const toFracData = [
-  {w:2,n:1,d:4},{w:1,n:1,d:3},{w:2,n:3,d:4},{w:2,n:1,d:3},
-  {w:3,n:1,d:4},{w:3,n:1,d:3}
-];
-function buildToFrac(){
-  const container = document.getElementById('tofrac-exercises');
-  container.innerHTML = toFracData.map((q,i)=>{
-    const total = q.w*q.d+q.n;
-    return `
-    <div class="exercise-item">
-      <div class="exercise-label">Aufgabe ${i+1}</div>
-      <div class="exercise-row">
-        <span style="font-size:20px;font-weight:700">${q.w}${fracHTML(q.n,q.d,'small')}</span>
-        <span class="eq">=</span>
-        ${fracInputHTML('tf-'+i)}
-      </div>
-    </div>`;
-  }).join('');
-}
-function checkToFrac(){
-  let ok=0;
-  toFracData.forEach((q,i)=>{
-    const fi = getFracInput('tf-'+i);
-    const total = q.w*q.d+q.n;
-    const correct = fi && (
-      (fi.n===total && fi.d===q.d) ||
-      (() => { const [sn,sd]=simplify(total,q.d); return fi.n===sn && fi.d===sd; })()
-    );
-    markFracInput('tf-'+i, correct);
-    if(correct) ok++;
-  });
-  showFeedback('tofrac-feedback', ok===toFracData.length,
-    ok===toFracData.length ? `Super! Alle ${ok} Aufgaben richtig! 🎉` : `${ok} von ${toFracData.length} richtig.`);
-}
-function resetToFrac(){
-  toFracData.forEach((_,i)=>{
-    ['num','den'].forEach(p=>{const e=document.getElementById(`inp-tf-${i}-${p}`); if(e){e.value=''; e.classList.remove('correct','wrong');}});
-    const fi=document.getElementById(`fi-tf-${i}`); if(fi) fi.classList.remove('correct','wrong');
-  });
-  resetFeedback('tofrac-feedback');
-}
+const toFracData=[{w:2,n:1,d:4},{w:1,n:1,d:3},{w:2,n:3,d:4},{w:2,n:1,d:3},{w:3,n:1,d:4},{w:3,n:1,d:3}];
+function buildToFrac(){document.getElementById('tofrac-exercises').innerHTML=toFracData.map((q,i)=>{const total=q.w*q.d+q.n;return`<div class="exercise-item"><div class="exercise-label">Aufgabe ${i+1}</div><div class="exercise-row"><span style="font-size:19px;font-weight:700">${q.w}${fracHTML(q.n,q.d,'small')}</span><span class="eq">=</span>${fracInputHTML('tf-'+i)}</div></div>`;}).join('');}
+function checkToFrac(){let ok=0;toFracData.forEach((q,i)=>{const fi=getFracInput('tf-'+i),total=q.w*q.d+q.n,correct=fi&&((fi.n===total&&fi.d===q.d)||(()=>{const[sn,sd]=simplify(total,q.d);return fi.n===sn&&fi.d===sd;})());markFracInput('tf-'+i,correct);if(correct)ok++;});showFeedback('tofrac-feedback',ok===toFracData.length,ok===toFracData.length?`Super! Alle ${ok} Aufgaben richtig! 🎉`:`${ok} von ${toFracData.length} richtig.`);}
+function resetToFrac(){toFracData.forEach((_,i)=>{['num','den'].forEach(p=>{const e=document.getElementById(`inp-tf-${i}-${p}`);if(e){e.value='';e.classList.remove('correct','wrong');}});const fi=document.getElementById(`fi-tf-${i}`);if(fi)fi.classList.remove('correct','wrong');});resetFeedback('tofrac-feedback');}
 
-// ======================== ADDITION ========================
-const addSameData = [
-  {n1:2,d1:5,n2:2,d2:5},{n1:3,d1:4,n2:3,d2:4},{n1:1,d1:7,n2:4,d2:7},
-  {n1:3,d1:6,n2:2,d2:6},{n1:4,d1:7,n2:1,d2:7},{n1:6,d1:8,n2:1,d2:8}
-];
-const addDiffData = [
-  {n1:1,d1:3,n2:1,d2:6},{n1:1,d1:4,n2:1,d2:8},{n1:1,d1:2,n2:1,d2:4},
-  {n1:1,d1:2,n2:1,d2:6},{n1:2,d1:6,n2:3,d2:6},{n1:3,d1:12,n2:4,d2:12}
-];
+// ═══════════════════════════════════════════════
+//  RECHNEN – ADDITION
+// ═══════════════════════════════════════════════
+const addSameData=[{n1:2,d1:5,n2:2,d2:5},{n1:3,d1:4,n2:3,d2:4},{n1:1,d1:7,n2:4,d2:7},{n1:3,d1:6,n2:2,d2:6},{n1:4,d1:7,n2:1,d2:7},{n1:6,d1:8,n2:1,d2:8}];
+const addDiffData=[{n1:1,d1:3,n2:1,d2:6},{n1:1,d1:4,n2:1,d2:8},{n1:1,d1:2,n2:1,d2:4},{n1:1,d1:2,n2:1,d2:6},{n1:2,d1:6,n2:3,d2:6},{n1:3,d1:12,n2:4,d2:12}];
+function buildAddSame(){document.getElementById('add-same-exercises').innerHTML=addSameData.map((q,i)=>`<div class="exercise-item"><div class="exercise-label">Aufgabe ${String.fromCharCode(97+i)}</div><div class="exercise-row">${fracHTML(q.n1,q.d1,'large')} <span class="eq">+</span> ${fracHTML(q.n2,q.d2,'large')}<span class="eq">=</span>${fracInputHTML('as-'+i)}</div></div>`).join('');}
+function checkAddSame(){let ok=0;addSameData.forEach((q,i)=>{const fi=getFracInput('as-'+i),rn=q.n1+q.n2,rd=q.d1,[sn,sd]=simplify(rn,rd),correct=fi&&(fi.n===rn&&fi.d===rd||fi.n===sn&&fi.d===sd);markFracInput('as-'+i,correct);if(correct)ok++;});showFeedback('add-same-feedback',ok===addSameData.length,ok===addSameData.length?'Perfekt! 🌟':`${ok} von ${addSameData.length} richtig.`);}
+function resetAddSame(){addSameData.forEach((_,i)=>clearFI('as-'+i));resetFeedback('add-same-feedback');}
 
-function buildAddSame(){
-  document.getElementById('add-same-exercises').innerHTML = addSameData.map((q,i)=>`
-    <div class="exercise-item">
-      <div class="exercise-label">Aufgabe ${String.fromCharCode(97+i)}</div>
-      <div class="exercise-row">
-        ${fracHTML(q.n1,q.d1,'large')} <span class="eq">+</span> ${fracHTML(q.n2,q.d2,'large')}
-        <span class="eq">=</span> ${fracInputHTML('as-'+i)}
-      </div>
-    </div>`).join('');
-}
-function checkAddSame(){
-  let ok=0;
-  addSameData.forEach((q,i)=>{
-    const fi = getFracInput('as-'+i);
-    const rn=q.n1+q.n2, rd=q.d1;
-    const [sn,sd]=simplify(rn,rd);
-    const correct = fi && (fi.n===rn&&fi.d===rd || fi.n===sn&&fi.d===sd);
-    markFracInput('as-'+i, correct);
-    if(correct) ok++;
-  });
-  showFeedback('add-same-feedback', ok===addSameData.length,
-    ok===addSameData.length?'Perfekt! 🌟':`${ok} von ${addSameData.length} richtig.`);
-}
-function resetAddSame(){
-  addSameData.forEach((_,i)=>{ clearFI('as-'+i); });
-  resetFeedback('add-same-feedback');
-}
+function buildAddDiff(){document.getElementById('add-diff-exercises').innerHTML=addDiffData.map((q,i)=>`<div class="exercise-item"><div class="exercise-label">Aufgabe ${String.fromCharCode(97+i)}</div><div class="exercise-row">${fracHTML(q.n1,q.d1,'large')} <span class="eq">+</span> ${fracHTML(q.n2,q.d2,'large')}<span class="eq">=</span>${fracInputHTML('ad-'+i)}</div></div>`).join('');}
+function checkAddDiff(){let ok=0;addDiffData.forEach((q,i)=>{const fi=getFracInput('ad-'+i),L=lcm(q.d1,q.d2),rn=q.n1*(L/q.d1)+q.n2*(L/q.d2),[sn,sd]=simplify(rn,L),correct=fi&&(fi.n===rn&&fi.d===L||fi.n===sn&&fi.d===sd);markFracInput('ad-'+i,correct);if(correct)ok++;});showFeedback('add-diff-feedback',ok===addDiffData.length,ok===addDiffData.length?'Alle richtig — Klasse! 🎉':`${ok} von ${addDiffData.length} richtig.`);}
+function resetAddDiff(){addDiffData.forEach((_,i)=>clearFI('ad-'+i));resetFeedback('add-diff-feedback');}
 
-function buildAddDiff(){
-  document.getElementById('add-diff-exercises').innerHTML = addDiffData.map((q,i)=>`
-    <div class="exercise-item">
-      <div class="exercise-label">Aufgabe ${String.fromCharCode(97+i)}</div>
-      <div class="exercise-row">
-        ${fracHTML(q.n1,q.d1,'large')} <span class="eq">+</span> ${fracHTML(q.n2,q.d2,'large')}
-        <span class="eq">=</span> ${fracInputHTML('ad-'+i)}
-      </div>
-    </div>`).join('');
-}
-function checkAddDiff(){
-  let ok=0;
-  addDiffData.forEach((q,i)=>{
-    const fi = getFracInput('ad-'+i);
-    const L=lcm(q.d1,q.d2);
-    const rn=q.n1*(L/q.d1)+q.n2*(L/q.d2);
-    const [sn,sd]=simplify(rn,L);
-    const correct = fi && (fi.n===rn&&fi.d===L || fi.n===sn&&fi.d===sd);
-    markFracInput('ad-'+i, correct);
-    if(correct) ok++;
-  });
-  showFeedback('add-diff-feedback', ok===addDiffData.length,
-    ok===addDiffData.length?'Alle richtig — Klasse! 🎉':`${ok} von ${addDiffData.length} richtig.`);
-}
-function resetAddDiff(){
-  addDiffData.forEach((_,i)=>{ clearFI('ad-'+i); });
-  resetFeedback('add-diff-feedback');
-}
-
-function clearFI(id){
-  ['num','den'].forEach(p=>{
-    const e=document.getElementById(`inp-${id}-${p}`);
-    if(e){e.value=''; e.classList.remove('correct','wrong');}
-  });
-  const fi=document.getElementById('fi-'+id);
-  if(fi) fi.classList.remove('correct','wrong');
-}
-
-// ADD VISUALIZATION
 function drawAddViz(){
-  const sel = document.getElementById('add-viz-select').value;
-  const [f1,f2] = sel.split('+');
-  const [n1,d1] = f1.split('/').map(Number);
-  const [n2,d2] = f2.split('/').map(Number);
-  const L = lcm(d1,d2);
-  const rn = n1*(L/d1)+n2*(L/d2);
-  const [sn,sd]=simplify(rn,L);
-  const area = document.getElementById('add-viz-area');
-
-  // Draw three canvases: frac1, + , frac2, = , result
-  area.innerHTML = `
-    <div class="pie-wrap"><canvas id="aviz1" width="100" height="100"></canvas><div class="pie-label">${fracHTML(n1,d1,'small')}</div></div>
-    <div style="font-size:28px; font-weight:800; color:var(--orange)">+</div>
-    <div class="pie-wrap"><canvas id="aviz2" width="100" height="100"></canvas><div class="pie-label">${fracHTML(n2,d2,'small')}</div></div>
-    <div style="font-size:28px; font-weight:800; color:var(--orange)">=</div>
-    <div class="pie-wrap"><canvas id="aviz3" width="100" height="100"></canvas><div class="pie-label">${fracHTML(rn,L,'small')} ${sn!==rn||sd!==L?'= '+fracHTML(sn,sd,'small'):''}</div></div>
-  `;
-  const colors1 = ['#F5C842','#E2E8F0'];
-  const colors2 = ['#3B82F6','#E2E8F0'];
-  const colors3 = ['#22C55E','#E2E8F0'];
+  const sel=document.getElementById('add-viz-select').value,[f1,f2]=sel.split('+'),[n1,d1]=f1.split('/').map(Number),[n2,d2]=f2.split('/').map(Number),L=lcm(d1,d2),rn=n1*(L/d1)+n2*(L/d2),[sn,sd]=simplify(rn,L);
+  const area=document.getElementById('add-viz-area');
+  area.innerHTML=`<div class="pie-wrap"><canvas id="aviz1" width="100" height="100"></canvas><div class="pie-label">${fracHTML(n1,d1,'small')}</div></div><div style="font-size:26px;font-weight:800;color:var(--orange)">+</div><div class="pie-wrap"><canvas id="aviz2" width="100" height="100"></canvas><div class="pie-label">${fracHTML(n2,d2,'small')}</div></div><div style="font-size:26px;font-weight:800;color:var(--orange)">=</div><div class="pie-wrap"><canvas id="aviz3" width="100" height="100"></canvas><div class="pie-label">${fracHTML(rn,L,'small')} ${sn!==rn||sd!==L?'= '+fracHTML(sn,sd,'small'):''}</div></div>`;
   setTimeout(()=>{
-    drawPieChart(document.getElementById('aviz1').getContext('2d'),100,50,50,n1,d1,colors1[0],colors1[1]);
-    drawPieChart(document.getElementById('aviz2').getContext('2d'),100,50,50,n2,d2,colors2[0],colors2[1]);
-    drawPieChart(document.getElementById('aviz3').getContext('2d'),100,50,50,Math.min(rn,L),L,colors3[0],colors3[1]);
+    drawPieChart(document.getElementById('aviz1').getContext('2d'),100,50,50,n1,d1,'#F5C842','#E2E8F0');
+    drawPieChart(document.getElementById('aviz2').getContext('2d'),100,50,50,n2,d2,'#3B82F6','#E2E8F0');
+    drawPieChart(document.getElementById('aviz3').getContext('2d'),100,50,50,Math.min(rn,L),L,'#22C55E','#E2E8F0');
   },50);
 }
 
-// ======================== SUBTRAKTION ========================
-const subSameData = [
-  {n1:3,d1:4,n2:1,d2:4},{n1:5,d1:7,n2:2,d2:7},{n1:8,d1:12,n2:3,d2:12},
-  {n1:4,d1:5,n2:1,d2:5},{n1:3,d1:2,n2:1,d2:2},{n1:2,d1:4,n2:1,d2:4}
-];
-const subDiffData = [
-  {n1:1,d1:3,n2:1,d2:6},{n1:1,d1:4,n2:1,d2:8},{n1:3,d1:4,n2:1,d2:2},
-  {n1:2,d1:3,n2:1,d2:9},{n1:1,d1:2,n2:2,d2:6},{n1:4,d1:5,n2:1,d2:5}
-];
-function buildSubSame(){
-  document.getElementById('sub-same-exercises').innerHTML = subSameData.map((q,i)=>`
-    <div class="exercise-item">
-      <div class="exercise-label">Aufgabe ${String.fromCharCode(97+i)}</div>
-      <div class="exercise-row">
-        ${fracHTML(q.n1,q.d1,'large')} <span class="eq">−</span> ${fracHTML(q.n2,q.d2,'large')}
-        <span class="eq">=</span> ${fracInputHTML('ss-'+i)}
-      </div>
-    </div>`).join('');
-}
-function checkSubSame(){
-  let ok=0;
-  subSameData.forEach((q,i)=>{
-    const fi=getFracInput('ss-'+i);
-    const rn=q.n1-q.n2, rd=q.d1;
-    const [sn,sd]=simplify(rn,rd);
-    const correct=fi&&(fi.n===rn&&fi.d===rd||fi.n===sn&&fi.d===sd);
-    markFracInput('ss-'+i,correct);
-    if(correct)ok++;
-  });
-  showFeedback('sub-same-feedback',ok===subSameData.length,
-    ok===subSameData.length?'Perfekt! 🌟':`${ok} von ${subSameData.length} richtig.`);
-}
-function resetSubSame(){ subSameData.forEach((_,i)=>clearFI('ss-'+i)); resetFeedback('sub-same-feedback'); }
+// ═══════════════════════════════════════════════
+//  RECHNEN – SUBTRAKTION
+// ═══════════════════════════════════════════════
+const subSameData=[{n1:3,d1:4,n2:1,d2:4},{n1:5,d1:7,n2:2,d2:7},{n1:8,d1:12,n2:3,d2:12},{n1:4,d1:5,n2:1,d2:5},{n1:3,d1:2,n2:1,d2:2},{n1:2,d1:4,n2:1,d2:4}];
+const subDiffData=[{n1:1,d1:3,n2:1,d2:6},{n1:1,d1:4,n2:1,d2:8},{n1:3,d1:4,n2:1,d2:2},{n1:2,d1:3,n2:1,d2:9},{n1:1,d1:2,n2:2,d2:6},{n1:4,d1:5,n2:1,d2:5}];
+function buildSubSame(){document.getElementById('sub-same-exercises').innerHTML=subSameData.map((q,i)=>`<div class="exercise-item"><div class="exercise-label">Aufgabe ${String.fromCharCode(97+i)}</div><div class="exercise-row">${fracHTML(q.n1,q.d1,'large')} <span class="eq">−</span> ${fracHTML(q.n2,q.d2,'large')}<span class="eq">=</span>${fracInputHTML('ss-'+i)}</div></div>`).join('');}
+function checkSubSame(){let ok=0;subSameData.forEach((q,i)=>{const fi=getFracInput('ss-'+i),rn=q.n1-q.n2,rd=q.d1,[sn,sd]=simplify(rn,rd),correct=fi&&(fi.n===rn&&fi.d===rd||fi.n===sn&&fi.d===sd);markFracInput('ss-'+i,correct);if(correct)ok++;});showFeedback('sub-same-feedback',ok===subSameData.length,ok===subSameData.length?'Perfekt! 🌟':`${ok} von ${subSameData.length} richtig.`);}
+function resetSubSame(){subSameData.forEach((_,i)=>clearFI('ss-'+i));resetFeedback('sub-same-feedback');}
+function buildSubDiff(){document.getElementById('sub-diff-exercises').innerHTML=subDiffData.map((q,i)=>`<div class="exercise-item"><div class="exercise-label">Aufgabe ${String.fromCharCode(97+i)}</div><div class="exercise-row">${fracHTML(q.n1,q.d1,'large')} <span class="eq">−</span> ${fracHTML(q.n2,q.d2,'large')}<span class="eq">=</span>${fracInputHTML('sd-'+i)}</div></div>`).join('');}
+function checkSubDiff(){let ok=0;subDiffData.forEach((q,i)=>{const fi=getFracInput('sd-'+i),L=lcm(q.d1,q.d2),rn=q.n1*(L/q.d1)-q.n2*(L/q.d2),[sn,sd]=simplify(rn,L),correct=fi&&(fi.n===rn&&fi.d===L||fi.n===sn&&fi.d===sd);markFracInput('sd-'+i,correct);if(correct)ok++;});showFeedback('sub-diff-feedback',ok===subDiffData.length,ok===subDiffData.length?'Wunderbar! 🎉':`${ok} von ${subDiffData.length} richtig.`);}
+function resetSubDiff(){subDiffData.forEach((_,i)=>clearFI('sd-'+i));resetFeedback('sub-diff-feedback');}
 
-function buildSubDiff(){
-  document.getElementById('sub-diff-exercises').innerHTML = subDiffData.map((q,i)=>`
-    <div class="exercise-item">
-      <div class="exercise-label">Aufgabe ${String.fromCharCode(97+i)}</div>
-      <div class="exercise-row">
-        ${fracHTML(q.n1,q.d1,'large')} <span class="eq">−</span> ${fracHTML(q.n2,q.d2,'large')}
-        <span class="eq">=</span> ${fracInputHTML('sd-'+i)}
-      </div>
-    </div>`).join('');
-}
-function checkSubDiff(){
-  let ok=0;
-  subDiffData.forEach((q,i)=>{
-    const fi=getFracInput('sd-'+i);
-    const L=lcm(q.d1,q.d2);
-    const rn=q.n1*(L/q.d1)-q.n2*(L/q.d2);
-    const [sn,sd]=simplify(rn,L);
-    const correct=fi&&(fi.n===rn&&fi.d===L||fi.n===sn&&fi.d===sd);
-    markFracInput('sd-'+i,correct);
-    if(correct)ok++;
-  });
-  showFeedback('sub-diff-feedback',ok===subDiffData.length,
-    ok===subDiffData.length?'Wunderbar! 🎉':`${ok} von ${subDiffData.length} richtig.`);
-}
-function resetSubDiff(){ subDiffData.forEach((_,i)=>clearFI('sd-'+i)); resetFeedback('sub-diff-feedback'); }
-
-// ======================== MULTIPLIKATION ========================
-const multData = [
-  {k:3,n:1,d:2},{k:3,n:1,d:4},{k:2,n:2,d:3},
-  {k:4,n:1,d:3},{k:2,n:3,d:4},{k:5,n:1,d:5}
-];
-function buildMult(){
-  document.getElementById('mult-exercises').innerHTML = multData.map((q,i)=>`
-    <div class="exercise-item">
-      <div class="exercise-label">Aufgabe ${String.fromCharCode(97+i)}</div>
-      <div class="exercise-row">
-        <span style="font-size:20px;font-weight:700">${q.k}</span>
-        <span class="eq">×</span>
-        ${fracHTML(q.n,q.d,'large')}
-        <span class="eq">=</span>
-        ${fracInputHTML('mu-'+i)}
-      </div>
-    </div>`).join('');
-}
-function checkMult(){
-  let ok=0;
-  multData.forEach((q,i)=>{
-    const fi=getFracInput('mu-'+i);
-    const rn=q.k*q.n, rd=q.d;
-    const [sn,sd]=simplify(rn,rd);
-    const correct=fi&&(fi.n===rn&&fi.d===rd||fi.n===sn&&fi.d===sd);
-    markFracInput('mu-'+i,correct);
-    if(correct)ok++;
-  });
-  showFeedback('mult-feedback',ok===multData.length,
-    ok===multData.length?'Ausgezeichnet! ⭐':`${ok} von ${multData.length} richtig.`);
-}
-function resetMult(){ multData.forEach((_,i)=>clearFI('mu-'+i)); resetFeedback('mult-feedback'); }
-
+// ═══════════════════════════════════════════════
+//  RECHNEN – MULTIPLIKATION
+// ═══════════════════════════════════════════════
+const multData=[{k:3,n:1,d:2},{k:3,n:1,d:4},{k:2,n:2,d:3},{k:4,n:1,d:3},{k:2,n:3,d:4},{k:5,n:1,d:5}];
+function buildMult(){document.getElementById('mult-exercises').innerHTML=multData.map((q,i)=>`<div class="exercise-item"><div class="exercise-label">Aufgabe ${String.fromCharCode(97+i)}</div><div class="exercise-row"><span style="font-size:19px;font-weight:700">${q.k}</span><span class="eq">×</span>${fracHTML(q.n,q.d,'large')}<span class="eq">=</span>${fracInputHTML('mu-'+i)}</div></div>`).join('');}
+function checkMult(){let ok=0;multData.forEach((q,i)=>{const fi=getFracInput('mu-'+i),rn=q.k*q.n,rd=q.d,[sn,sd]=simplify(rn,rd),correct=fi&&(fi.n===rn&&fi.d===rd||fi.n===sn&&fi.d===sd);markFracInput('mu-'+i,correct);if(correct)ok++;});showFeedback('mult-feedback',ok===multData.length,ok===multData.length?'Ausgezeichnet! ⭐':`${ok} von ${multData.length} richtig.`);}
+function resetMult(){multData.forEach((_,i)=>clearFI('mu-'+i));resetFeedback('mult-feedback');}
 function drawMult(){
-  const factor = parseInt(document.getElementById('mult-factor').value);
-  const [n,d] = document.getElementById('mult-frac-sel').value.split('/').map(Number);
-  document.getElementById('mult-factor-val').textContent = factor;
-
-  const c = document.getElementById('mult-canvas');
-  const ctx = c.getContext('2d');
-  const total = factor * n;
-  const W = 400, H = 80;
+  const factor=parseInt(document.getElementById('mult-factor').value),[n,d]=document.getElementById('mult-frac-sel').value.split('/').map(Number);
+  document.getElementById('mult-factor-val').textContent=factor;
+  const c=document.getElementById('mult-canvas'),ctx=c.getContext('2d'),total=factor*n,W=400,H=80;
   ctx.clearRect(0,0,W,H);
-
-  // Draw factor * pie charts
-  const r = 28, spacing = 70;
-  for(let f=0;f<factor;f++){
-    const cx = 36 + f*spacing;
-    drawPieChart(ctx, W, cx, 40, n, d, '#F5C842', '#E2E8F0');
-  }
-
-  // Arrow and result
-  const arrowX = 36 + factor*spacing + 10;
-  ctx.font = 'bold 28px Nunito, sans-serif';
-  ctx.fillStyle = '#F4802A';
-  ctx.fillText('=', arrowX, 48);
-
-  // Result pie(s)
-  const [sn,sd] = simplify(total,d);
-  const whole = Math.floor(total/d);
-  const rem = total%d;
-  const resultX = arrowX + 48;
-  if(whole>0){
-    // Draw whole pies
-    for(let w=0;w<whole;w++){
-      drawPieChart(ctx,W,resultX+w*spacing,40,d,d,'#22C55E','#22C55E');
-    }
-    if(rem>0){
-      drawPieChart(ctx,W,resultX+whole*spacing,40,rem,d,'#22C55E','#E2E8F0');
-    }
-  } else {
-    drawPieChart(ctx,W,resultX,40,total,d,'#22C55E','#E2E8F0');
-  }
-
-  const rn2=total, rd2=d;
-  const [rsn,rsd]=simplify(rn2,rd2);
-  let txt = `${factor} × ${n}/${d} = ${rn2}/${rd2}`;
-  if(rsn!==rn2) txt += ` = ${rsn}/${rsd}`;
-  if(whole>0) txt += ` = ${whole}${rem>0?rem+'/'+d:''}`;
-  document.getElementById('mult-result-text').innerHTML = `
-    <span style="color:var(--orange)">${factor} × ${fracHTML(n,d,'small')}</span> =
-    ${fracHTML(rn2,rd2,'small')}
-    ${rsn!==rn2?'= '+fracHTML(rsn,rsd,'small'):''}
-    ${whole>0?'= <b>'+whole+(rem>0?'<span class="frac small"><span class="num">'+rem+'</span><span class="den">'+d+'</span></span>':'')+'</b>':''}
-  `;
+  const spacing=70;
+  for(let f=0;f<factor;f++){const cx=36+f*spacing;drawPieChart(ctx,W,cx,40,n,d,'#F5C842','#E2E8F0');}
+  const arrowX=36+factor*spacing+10;ctx.font='bold 28px Nunito, sans-serif';ctx.fillStyle='#F4802A';ctx.fillText('=',arrowX,48);
+  const[sn,sd]=simplify(total,d),whole=Math.floor(total/d),rem=total%d,resultX=arrowX+48;
+  if(whole>0){for(let w=0;w<whole;w++)drawPieChart(ctx,W,resultX+w*spacing,40,d,d,'#22C55E','#22C55E');if(rem>0)drawPieChart(ctx,W,resultX+whole*spacing,40,rem,d,'#22C55E','#E2E8F0');}
+  else drawPieChart(ctx,W,resultX,40,total,d,'#22C55E','#E2E8F0');
+  let txt=`${factor} × ${n}/${d} = ${total}/${d}`;
+  document.getElementById('mult-result-text').innerHTML=`<span style="color:var(--orange)">${factor} × ${fracHTML(n,d,'small')}</span> = ${fracHTML(total,d,'small')} ${sn!==total?'= '+fracHTML(sn,sd,'small'):''} ${whole>0?'= <b>'+whole+(rem>0?'<span class="frac small"><span class="num">'+rem+'</span><span class="den">'+d+'</span></span>':'')+'</b>':''}`;
 }
 
-// ======================== DIVISION ========================
-const divFracData = [
-  {n:1,d:2,k:2},{n:2,d:3,k:2},{n:4,d:5,k:2},
-  {n:1,d:2,k:3},{n:1,d:2,k:4},{n:3,d:2,k:3}
-];
-const divWholeData = [
-  {a:3,b:4},{a:2,b:6},{a:2,b:7},{a:2,b:8},{a:3,b:5},{a:5,b:3}
-];
-function buildDivFrac(){
-  document.getElementById('div-frac-exercises').innerHTML = divFracData.map((q,i)=>`
-    <div class="exercise-item">
-      <div class="exercise-label">Aufgabe ${String.fromCharCode(97+i)}</div>
-      <div class="exercise-row">
-        ${fracHTML(q.n,q.d,'large')} <span class="eq">÷</span>
-        <span style="font-size:20px;font-weight:700">${q.k}</span>
-        <span class="eq">=</span> ${fracInputHTML('df-'+i)}
-      </div>
-    </div>`).join('');
-}
-function checkDivFrac(){
-  let ok=0;
-  divFracData.forEach((q,i)=>{
-    const fi=getFracInput('df-'+i);
-    const rn=q.n, rd=q.d*q.k;
-    const [sn,sd]=simplify(rn,rd);
-    const correct=fi&&(fi.n===rn&&fi.d===rd||fi.n===sn&&fi.d===sd);
-    markFracInput('df-'+i,correct);
-    if(correct)ok++;
-  });
-  showFeedback('div-frac-feedback',ok===divFracData.length,
-    ok===divFracData.length?'Klasse! 🎉':`${ok} von ${divFracData.length} richtig.`);
-}
-function resetDivFrac(){ divFracData.forEach((_,i)=>clearFI('df-'+i)); resetFeedback('div-frac-feedback'); }
+// ═══════════════════════════════════════════════
+//  RECHNEN – DIVISION
+// ═══════════════════════════════════════════════
+const divFracData=[{n:1,d:2,k:2},{n:2,d:3,k:2},{n:4,d:5,k:2},{n:1,d:2,k:3},{n:1,d:2,k:4},{n:3,d:2,k:3}];
+const divWholeData=[{a:3,b:4},{a:2,b:6},{a:2,b:7},{a:2,b:8},{a:3,b:5},{a:5,b:3}];
+function buildDivFrac(){document.getElementById('div-frac-exercises').innerHTML=divFracData.map((q,i)=>`<div class="exercise-item"><div class="exercise-label">Aufgabe ${String.fromCharCode(97+i)}</div><div class="exercise-row">${fracHTML(q.n,q.d,'large')} <span class="eq">÷</span><span style="font-size:19px;font-weight:700">${q.k}</span><span class="eq">=</span>${fracInputHTML('df-'+i)}</div></div>`).join('');}
+function checkDivFrac(){let ok=0;divFracData.forEach((q,i)=>{const fi=getFracInput('df-'+i),rn=q.n,rd=q.d*q.k,[sn,sd]=simplify(rn,rd),correct=fi&&(fi.n===rn&&fi.d===rd||fi.n===sn&&fi.d===sd);markFracInput('df-'+i,correct);if(correct)ok++;});showFeedback('div-frac-feedback',ok===divFracData.length,ok===divFracData.length?'Klasse! 🎉':`${ok} von ${divFracData.length} richtig.`);}
+function resetDivFrac(){divFracData.forEach((_,i)=>clearFI('df-'+i));resetFeedback('div-frac-feedback');}
+function buildDivWhole(){document.getElementById('div-whole-exercises').innerHTML=divWholeData.map((q,i)=>`<div class="exercise-item"><div class="exercise-label">Aufgabe ${String.fromCharCode(97+i)}</div><div class="exercise-row"><span style="font-size:19px;font-weight:700">${q.a}</span><span class="eq">÷</span><span style="font-size:19px;font-weight:700">${q.b}</span><span class="eq">=</span>${fracInputHTML('dw-'+i)}</div></div>`).join('');}
+function checkDivWhole(){let ok=0;divWholeData.forEach((q,i)=>{const fi=getFracInput('dw-'+i),[sn,sd]=simplify(q.a,q.b),correct=fi&&(fi.n===q.a&&fi.d===q.b||fi.n===sn&&fi.d===sd);markFracInput('dw-'+i,correct);if(correct)ok++;});showFeedback('div-whole-feedback',ok===divWholeData.length,ok===divWholeData.length?'Bravo! 🌟':`${ok} von ${divWholeData.length} richtig.`);}
+function resetDivWhole(){divWholeData.forEach((_,i)=>clearFI('dw-'+i));resetFeedback('div-whole-feedback');}
 
-function buildDivWhole(){
-  document.getElementById('div-whole-exercises').innerHTML = divWholeData.map((q,i)=>`
-    <div class="exercise-item">
-      <div class="exercise-label">Aufgabe ${String.fromCharCode(97+i)}</div>
-      <div class="exercise-row">
-        <span style="font-size:20px;font-weight:700">${q.a}</span>
-        <span class="eq">÷</span>
-        <span style="font-size:20px;font-weight:700">${q.b}</span>
-        <span class="eq">=</span> ${fracInputHTML('dw-'+i)}
-      </div>
-    </div>`).join('');
-}
-function checkDivWhole(){
-  let ok=0;
-  divWholeData.forEach((q,i)=>{
-    const fi=getFracInput('dw-'+i);
-    const [sn,sd]=simplify(q.a,q.b);
-    const correct=fi&&(fi.n===q.a&&fi.d===q.b||fi.n===sn&&fi.d===sd);
-    markFracInput('dw-'+i,correct);
-    if(correct)ok++;
-  });
-  showFeedback('div-whole-feedback',ok===divWholeData.length,
-    ok===divWholeData.length?'Bravo! 🌟':`${ok} von ${divWholeData.length} richtig.`);
-}
-function resetDivWhole(){ divWholeData.forEach((_,i)=>clearFI('dw-'+i)); resetFeedback('div-whole-feedback'); }
-
-// ======================== QUIZ ========================
-const allQuestions = [
-  {q:()=>`Was ist ${fracHTML(2,5,'large')} + ${fracHTML(2,5,'large')} ?`, options:[[4,5],[4,10],[2,5],[3,5]], correct:0},
-  {q:()=>`Was ist ${fracHTML(3,4,'large')} − ${fracHTML(1,4,'large')} ?`, options:[[2,4],[2,8],[1,2],[4,8]], correct:0},
-  {q:()=>`Was ist 2 × ${fracHTML(1,3,'large')} ?`, options:[[2,3],[2,6],[1,3],[1,6]], correct:0},
-  {q:()=>`Was ist ${fracHTML(1,2,'large')} ÷ 2 ?`, options:[[1,4],[1,2],[2,4],[2,2]], correct:0},
-  {q:()=>`Was ist ${fracHTML(1,3,'large')} + ${fracHTML(1,6,'large')} ?`, options:[[3,6],[2,9],[1,2],[1,3]], correct:0},
-  {q:()=>`Wie schreibt man ${fracHTML(7,3,'large')} als gemischte Zahl?`, opts:['2⅓','2½','3⅓','1⅔'], correct:0},
-  {q:()=>`Was ist 3 ÷ 4 als Bruch?`, opts:['¾','⅓','4/3','3/8'], correct:0},
-  {q:()=>`Was ist ${fracHTML(3,4,'large')} + ${fracHTML(3,4,'large')} ?`, options:[[6,4],[6,8],[3,8],[1,2]], correct:0},
-  {q:()=>`Was ist ${fracHTML(1,2,'large')} − ${fracHTML(1,4,'large')} ?`, options:[[1,4],[0,4],[1,8],[1,6]], correct:0},
-  {q:()=>`Was ist 3 × ${fracHTML(1,4,'large')} ?`, options:[[3,4],[3,12],[1,4],[6,4]], correct:0},
-];
-
-const quizPool = [
+// ═══════════════════════════════════════════════
+//  RECHNEN – QUIZ
+// ═══════════════════════════════════════════════
+const quizPool=[
   {q:'Was ist ²⁄₅ + ²⁄₅ ?', opts:['4/5','4/10','2/5','3/5'], ans:'4/5'},
   {q:'Was ist ³⁄₄ − ¼ ?', opts:['2/4','2/8','1/2','4/8'], ans:'2/4'},
   {q:'Was ist 2 × ⅓ ?', opts:['2/3','2/6','1/3','1/6'], ans:'2/3'},
@@ -1504,109 +1505,67 @@ const quizPool = [
   {q:'Was ist ⅔ ÷ 2 ?', opts:['1/3','2/6','2/3','4/3'], ans:'1/3'},
   {q:'Was ist 2 ÷ 3 als Bruch?', opts:['2/3','1/3','3/2','1/2'], ans:'2/3'},
 ];
-
-let quizQuestions = [];
-let quizIdx = 0;
-let quizScore = 0;
-let quizAnswered = false;
-let quizResults = [];
-
-function shuffleArr(arr){ return [...arr].sort(()=>Math.random()-.5); }
-
+let rQuizQuestions=[],rQuizIdx=0,rQuizScore=0,rQuizAnswered=false,rQuizResults=[];
+function shuffleArr(arr){return[...arr].sort(()=>Math.random()-.5);}
 function startQuiz(){
-  quizQuestions = shuffleArr(quizPool).slice(0,10);
-  quizIdx=0; quizScore=0; quizAnswered=false; quizResults=[];
+  rQuizQuestions=shuffleArr(quizPool).slice(0,10);
+  rQuizIdx=0;rQuizScore=0;rQuizAnswered=false;rQuizResults=[];
   document.getElementById('quiz-result').classList.remove('show');
   document.getElementById('quiz-main').style.display='';
   document.getElementById('quiz-score').textContent='0';
   document.getElementById('quiz-total').textContent='0';
-  renderQuizProgress();
-  renderQuizQuestion();
+  renderRQuizProgress();renderRQuizQuestion();
 }
-
-function renderQuizProgress(){
-  const el = document.getElementById('quiz-progress');
-  el.innerHTML = quizQuestions.map((_,i)=>`
-    <div class="quiz-dot ${i<quizIdx?(quizResults[i]?'done-correct':'done-wrong'):(i===quizIdx?'current':'')}"></div>
-  `).join('');
+function renderRQuizProgress(){
+  document.getElementById('quiz-progress').innerHTML=rQuizQuestions.map((_,i)=>`<div class="quiz-dot ${i<rQuizIdx?(rQuizResults[i]?'done-correct':'done-wrong'):(i===rQuizIdx?'current':'')}"></div>`).join('');
 }
-
-function renderQuizQuestion(){
-  if(quizIdx>=quizQuestions.length){ showQuizResult(); return; }
-  const q = quizQuestions[quizIdx];
-  quizAnswered = false;
-  document.getElementById('quiz-q-num').textContent = quizIdx+1;
-  document.getElementById('quiz-question').textContent = q.q;
+function renderRQuizQuestion(){
+  if(rQuizIdx>=rQuizQuestions.length){showRQuizResult();return;}
+  const q=rQuizQuestions[rQuizIdx];
+  rQuizAnswered=false;
+  document.getElementById('quiz-q-num').textContent=rQuizIdx+1;
+  document.getElementById('quiz-question').textContent=q.q;
   document.getElementById('quiz-next-btn').style.display='none';
   resetFeedback('quiz-feedback');
-  renderQuizProgress();
-
-  const opts = shuffleArr(q.opts.map((o,i)=>({label:o, correct: o===q.ans})));
-  document.getElementById('quiz-options').innerHTML = opts.map((o,i)=>`
-    <button class="quiz-option" onclick="selectQuizOption(this, '${o.correct}')">${o.label}</button>
-  `).join('');
+  renderRQuizProgress();
+  const opts=shuffleArr(q.opts.map(o=>({label:o,correct:o===q.ans})));
+  document.getElementById('quiz-options').innerHTML=opts.map(o=>`<button class="quiz-option" onclick="selectRQuizOption(this,'${o.correct}')">${o.label}</button>`).join('');
 }
-
-function selectQuizOption(btn, isCorrect){
-  if(quizAnswered) return;
-  quizAnswered=true;
-  const correct = isCorrect==='true';
-  const allBtns = document.querySelectorAll('.quiz-option');
-  allBtns.forEach(b=>b.classList.add('disabled'));
+function selectRQuizOption(btn,isCorrect){
+  if(rQuizAnswered)return;
+  rQuizAnswered=true;
+  const correct=isCorrect==='true';
+  document.querySelectorAll('.quiz-option').forEach(b=>b.classList.add('disabled'));
   btn.classList.add(correct?'selected-correct':'selected-wrong');
-  if(!correct){
-    // show correct
-    allBtns.forEach(b=>{
-      if(b.onclick && b !== btn){
-        const isc = b.getAttribute('onclick')&&b.getAttribute('onclick').includes("'true'");
-        if(isc) b.classList.add('show-correct');
-      }
-    });
-  }
-  if(correct){ quizScore++; document.getElementById('quiz-score').textContent=quizScore; }
-  document.getElementById('quiz-total').textContent = quizIdx+1;
-  quizResults.push(correct);
-  showFeedback('quiz-feedback', correct, correct?'Richtig! 🎉':'Leider falsch. Weiter geht\'s!');
+  if(!correct){document.querySelectorAll('.quiz-option').forEach(b=>{if(b.getAttribute('onclick')&&b.getAttribute('onclick').includes("'true'"))b.classList.add('show-correct');});}
+  if(correct){rQuizScore++;document.getElementById('quiz-score').textContent=rQuizScore;}
+  document.getElementById('quiz-total').textContent=rQuizIdx+1;
+  rQuizResults.push(correct);
+  showFeedback('quiz-feedback',correct,correct?'Richtig! 🎉':'Leider falsch. Weiter geht\'s!');
   document.getElementById('quiz-next-btn').style.display='inline-flex';
-  renderQuizProgress();
+  renderRQuizProgress();
 }
-
-function nextQuizQuestion(){
-  quizIdx++;
-  renderQuizQuestion();
-}
-
-function showQuizResult(){
+function nextQuizQuestion(){rQuizIdx++;renderRQuizQuestion();}
+function showRQuizResult(){
   document.getElementById('quiz-main').style.display='none';
   document.getElementById('quiz-result').classList.add('show');
-  const pct = quizScore/10;
-  document.getElementById('result-emoji').textContent = pct>=.9?'🏆':pct>=.7?'🌟':pct>=.5?'😊':'💪';
-  document.getElementById('result-title').textContent = pct>=.9?'Fantastisch!':pct>=.7?'Sehr gut!':pct>=.5?'Gut gemacht!':'Weiterüben!';
-  document.getElementById('result-score').textContent = `Du hast ${quizScore} von 10 Fragen richtig beantwortet.`;
+  const pct=rQuizScore/10;
+  document.getElementById('result-emoji').textContent=pct>=.9?'🏆':pct>=.7?'🌟':pct>=.5?'😊':'💪';
+  document.getElementById('result-title').textContent=pct>=.9?'Fantastisch!':pct>=.7?'Sehr gut!':pct>=.5?'Gut gemacht!':'Weiterüben!';
+  document.getElementById('result-score').textContent=`Du hast ${rQuizScore} von 10 Fragen richtig beantwortet.`;
 }
 
-// ======================== INIT ========================
-document.addEventListener('DOMContentLoaded', ()=>{
+// ═══════════════════════════════════════════════
+//  INIT – localStorage restore
+// ═══════════════════════════════════════════════
+window.addEventListener('DOMContentLoaded', () => {
+  const savedMod = localStorage.getItem('brueche-module') || 'ord';
+  switchModule(savedMod);
+  if(savedMod === 'ord'){
+    const savedSec = localStorage.getItem('bruche-ord-section');
+    if(savedSec!==null) goTo(parseInt(savedSec));
+  }
   drawHomePie();
-  // Restore localStorage
-  const savedTab = localStorage.getItem('bruche-tab');
-  if(savedTab && document.getElementById('section-'+savedTab)){
-    showTab(savedTab);
-  }
-});
-
-// Save tab to localStorage
-const origShowTab = showTab;
-window.showTab = function(name){
-  origShowTab(name);
-  localStorage.setItem('bruche-tab', name);
-};
-
-// Fix quiz option correct detection
-document.addEventListener('click', function(e){
-  if(e.target.classList.contains('quiz-option') && !e.target.classList.contains('disabled')){
-    // handled by onclick
-  }
 });
 </script>
 </body>
